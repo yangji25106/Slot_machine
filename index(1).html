@@ -142,7 +142,7 @@ footer { margin-top: 19px; color: #6b7280; text-align: center; font-size: .78rem
 <a href="../../index.html" class="close-button" aria-label="Back to Bored Games">&times;</a>
 
 <header class="page-heading">
-    <h1>🎰 5×3 Slot Machine</h1>
+    <h1>🎰 5×3 룰렛</h1>
     <p>Five reels, three rows, and three chances to hit a winning line.</p>
 </header>
 
@@ -158,13 +158,13 @@ footer { margin-top: 19px; color: #6b7280; text-align: center; font-size: .78rem
             <div class="bet-row">
                 <input id="betInput" type="number" min="1" step="1" value="5" inputmode="numeric">
             </div>
-            <p id="wagerPreview" class="rules" style="margin-top:7px">Enter an amount and press SPIN.</p>
+            <p id="wagerPreview" class="rules" style="margin-top:7px">베팅하고 를렛을 돌리세요.</p>
         </div>
-        <button type="button" id="spinButton" class="spin-button" onclick="spinSlots()">SPIN 🎰</button>
+        <button type="button" id="spinButton" class="spin-button" onclick="spinSlots()">돌리기 🎰</button>
     </section>
 
     <div id="statusBox" class="status-box" role="status" aria-live="polite">
-        <div id="statusTitle">Ready to spin?</div>
+        <div id="statusTitle">돌릴 준비 되셨나요?</div>
         <div id="statusDetail">Choose your bet per line and hit SPIN.</div>
     </div>
 
@@ -551,24 +551,24 @@ const payoutCounter = document.getElementById("payoutCounter");
 
 // Update instructions and payout table.
 document.querySelector(".page-heading p").textContent =
-    "5×3 slot machine: match 5, 7, 10, or 13 symbols anywhere. Wilds can substitute for regular symbols.";
+    "5×3 슬롯 머신: 같은 모양이 5개 이상이 나오면 우승. 와일드 카드는 모든 일반 문양을 대체할 수 있습니다.";
 
 document.querySelector(".payline-label").textContent =
-    "— MATCH SYMBOLS ANYWHERE —";
+    "— 같은 모양을 맞추세요 —";
 
 document.querySelector('label[for="betInput"]').textContent =
-    "Input amount";
+    "베팅 칩 개수";
 
 document.querySelector(".paytable h2").innerHTML =
-    'Paytable <span class="paytable-note">(matching symbols anywhere)</span>';
+    'Paytable <span class="paytable-note">(아무곳에서 모양 맞추기)</span>';
 
 document.querySelector(".paytable-table thead").innerHTML = `
     <tr>
-        <th>Symbol</th>
-        <th>5–6 match</th>
-        <th>7–9 match</th>
-        <th>10–12 match</th>
-        <th>13+ match</th>
+        <th>모양</th>
+        <th>5–6 개</th>
+        <th>7–9 개</th>
+        <th>10–12 개</th>
+        <th>13+ 개</th>
     </tr>
 `;
 
@@ -586,14 +586,14 @@ document.querySelector(".paytable-table tbody").innerHTML =
     `).join("");
 
 document.querySelector(".paytable .rules").textContent =
-    "Match 5, 7, 10, or 13+ regular symbols anywhere in the 15-cell grid. Wilds substitute for regular symbols. Payout tiers apply as ranges: 5–6, 7–9, 10–12, and 13–15. Three Free Spin symbols award 5 free spins; Three Jackpot symbols trigger a Crown/Diamond/Seven bonus grid; three Multiplier symbols trigger a normal bonus grid. Bonus payouts are multiplied by a separate 2×–10× multiplier reel.";
+    "와일드는 모든 모양을 대신 할 수 있습니다. 공짜 돌리기는 티켓 모양이 3개 나오면 발동; 잭팟은 돈주머니 모양이 3개 나오면 발동; 미니 잭팟은 곱하기 모양 3개 나오면 발동.";
 
 // Build the bonus-mode panel.
 const bonusPanel = document.createElement("section");
 bonusPanel.className = "bonus-panel";
 bonusPanel.hidden = true;
 bonusPanel.innerHTML = `
-    <div class="bonus-title" id="bonusTitle">BONUS MODE</div>
+    <div class="bonus-title" id="bonusTitle">보너스 모드</div>
     <div class="bonus-detail" id="bonusDetail"></div>
     <div class="mini-multiplier-reel" id="miniMultiplierReel" hidden aria-live="polite">
         <span id="miniMultiplierValue">?×</span>
@@ -697,10 +697,10 @@ function setCellSymbol(cell, symbol, playSound = false, row = 0, column = 0) {
 
     const badge = cell.querySelector(".slot-badge");
     const badgeText = {
-        freeSpin: "FREE",
-        jackpot: "JACKPOT",
-        multiplier: "MULTI",
-        wild: "WILD"
+        freeSpin: "공짜",
+        jackpot: "잭팟",
+        multiplier: "미니",
+        wild: "와일드"
     };
 
     badge.textContent = badgeText[symbol.type] || "";
@@ -747,14 +747,14 @@ function getBetAmount() {
 function updateWagerPreview() {
     const bet = getBetAmount();
     wagerPreview.textContent = bet === null
-        ? `Enter a whole number of at least ${MIN_BET}.`
+        ? `최소 베팅은 ${MIN_BET} 칩 입니다.`
         : `Input amount: ${formatAmount(bet)}.`;
 }
 
 function syncGameControls() {
     spinButton.disabled = isSpinning;
     betInput.disabled = isSpinning;
-    spinButton.textContent = isSpinning ? "SPINNING…" : "SPIN 🎰";
+    spinButton.textContent = isSpinning ? "돌리는 중…" : "돌리기 🎰";
     updateWagerPreview();
 }
 
@@ -1157,7 +1157,7 @@ async function payWinsOneAtATime(
 
         showResult(
             `${win.count} ${win.symbol.icon} ${win.symbol.label}`,
-            `${formatAmount(amount)} points paid (${win.symbol.multiplier}× symbol value × ${getMatchTier(win.count).multiplier}× match tier × ${multiplier}× bonus multiplier). Counter: ${formatAmount(payoutCounterValue)} points`,
+            `${formatAmount(amount)} 칩 제출, (${win.symbol.multiplier}× 모양 가치 × ${getMatchTier(win.count).multiplier}× 개수 등급 × ${multiplier}× 보너스). Counter: ${formatAmount(payoutCounterValue)} 칩`,
             "win"
         );
 
@@ -1300,14 +1300,14 @@ async function runBonusMode(mode, betAmount) {
         : NORMAL_REROLL_SYMBOLS;
 
     const title = isJackpot
-        ? "💰 JACKPOT MODE!"
-        : "✖️ MULTIPLIER BONUS!";
+        ? "💰 잭팟 모드!"
+        : "✖️ 미니 잭팟 모드!";
 
     const intro = isJackpot
         ? "Jackpot activated! Only Seven, Diamond, and Crown can land, alongside a bonus multiplier reel."
         : "Three Multiplier symbols unlocked a normal-symbol reroll and a bonus multiplier reel.";
 
-    showBonusPanel(mode, title, `${intro} Bonus grid spinning…`);
+    showBonusPanel(mode, title, `${intro} 보너스 돌리는 중…`);
     showResult(title, intro, "win");
 
     const bonusGrid = randomGrid(pool);
@@ -1449,10 +1449,10 @@ async function spinSlots() {
                 freeSpinBet = betAmount;
             }
 
-            freeSpins += 5;
+            freeSpins += 3;
 
             eventDetails.push(
-                `🎟️ ${freeSpinCount} Free Spin symbols: 5 free spins awarded (${freeSpins} queued).`
+                `🎟️ ${freeSpinCount} Free Spin symbols: 3 free spins awarded (${freeSpins} queued).`
             );
 
             showBonusPanel(
