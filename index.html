@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5×3 Slot Machine | Bored Games</title>
+<title>5×3 슬롯 머신 | 보어드 게임</title>
+
 <style>
 :root {
     color-scheme: dark;
@@ -16,7 +17,9 @@
     --green: #34d399;
     --red: #fb7185;
 }
+
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
     min-height: 100vh;
@@ -28,165 +31,756 @@ body {
     color: #f9fafb;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
+
 a { color: inherit; }
+
 .close-button {
-    position: fixed; left: 18px; top: 18px; width: 40px; height: 40px;
-    display: grid; place-items: center; border-radius: 50%; background: #ef4444;
-    color: #fff; text-decoration: none; font-size: 25px; font-weight: 800;
-    box-shadow: 0 5px 18px #0006; z-index: 5;
+    position: fixed;
+    left: 18px;
+    top: 18px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ef4444;
+    color: #fff;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 5px 18px #0006;
+    z-index: 5;
 }
-.close-button:hover { background: #dc2626; transform: scale(1.05); }
-.page-heading { text-align: center; margin: 25px 0 20px; }
-.page-heading h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); letter-spacing: .02em; }
-.page-heading p { color: #aab6c8; margin: 9px 0 0; }
+
+.close-button:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+.page-heading {
+    text-align: center;
+    margin: 25px 0 20px;
+}
+
+.page-heading h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+    letter-spacing: .02em;
+}
+
+.page-heading p {
+    color: #aab6c8;
+    margin: 9px 0 0;
+}
+
 .machine-card {
-    width: min(760px, 100%); padding: clamp(14px, 3.5vw, 30px);
-    border: 1px solid #475569; border-radius: 24px;
+    width: min(760px, 100%);
+    padding: clamp(14px, 3.5vw, 30px);
+    border: 1px solid #475569;
+    border-radius: 24px;
     background: linear-gradient(155deg, #263449, #141d2c 72%);
     box-shadow: 0 22px 60px #0005, inset 0 1px #ffffff12;
 }
+
 .machine-rim {
-    padding: 12px; border-radius: 20px; border: 3px solid #f59e0b;
+    padding: 12px;
+    border-radius: 20px;
+    border: 3px solid #f59e0b;
     background: linear-gradient(145deg, #78350f, #b45309 44%, #713f12);
     box-shadow: 0 0 0 4px #fbbf2430, inset 0 0 14px #0008;
 }
+
 .slot-grid {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
-    padding: 10px; border-radius: 13px; background: #090e18;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    border-radius: 13px;
+    background: #090e18;
     box-shadow: inset 0 6px 16px #000b;
 }
+
 .slot-cell {
-    position: relative; min-width: 0; aspect-ratio: 1 / 1;
-    display: grid; place-items: center; overflow: hidden;
-    border: 2px solid #64748b; border-radius: 10px;
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 2px solid #64748b;
+    border-radius: 10px;
     background: linear-gradient(180deg, #e5e7eb, #fff 48%, #d1d5db);
-    color: #111827; box-shadow: inset 0 0 12px #0002, 0 3px 8px #0008;
+    color: #111827;
+    box-shadow: inset 0 0 12px #0002, 0 3px 8px #0008;
 }
-.slot-cell::before, .slot-cell::after {
-    content: ""; position: absolute; left: 0; right: 0; height: 15%; pointer-events: none; z-index: 1;
+
+.slot-cell::before,
+.slot-cell::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 15%;
+    pointer-events: none;
+    z-index: 1;
 }
-.slot-cell::before { top: 0; background: linear-gradient(#0002, transparent); }
-.slot-cell::after { bottom: 0; background: linear-gradient(transparent, #0002); }
+
+.slot-cell::before {
+    top: 0;
+    background: linear-gradient(#0002, transparent);
+}
+
+.slot-cell::after {
+    bottom: 0;
+    background: linear-gradient(transparent, #0002);
+}
+
 .slot-symbol {
-    display: block; font-size: clamp(1.55rem, 6.2vw, 3.45rem); line-height: 1;
-    filter: drop-shadow(0 3px 0 #0002); user-select: none;
+    display: block;
+    font-size: clamp(1.55rem, 6.2vw, 3.45rem);
+    line-height: 1;
+    filter: drop-shadow(0 3px 0 #0002);
+    user-select: none;
 }
-.slot-cell.spinning .slot-symbol { animation: reelJitter .11s linear infinite; filter: blur(1px); }
-.slot-cell.stopped { animation: stopBounce .22s ease-out; }
-.slot-cell.winning { border-color: #facc15; background: linear-gradient(180deg, #fef3c7, #fff7cc 48%, #fde68a); box-shadow: 0 0 0 2px #facc15, 0 0 16px #facc1590; z-index: 2; }
-@keyframes reelJitter { 0% { transform: translateY(-5px) scale(.98); } 50% { transform: translateY(5px) scale(1.02); } 100% { transform: translateY(-5px) scale(.98); } }
-@keyframes stopBounce { 0% { transform: scale(1.04); } 100% { transform: scale(1); } }
-.payline-label { margin: 12px 0 0; text-align: center; color: #fde68a; font-size: .82rem; font-weight: 800; letter-spacing: .13em; }
-.controls { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 21px; align-items: end; }
-.bet-label { display: block; margin-bottom: 7px; color: #cbd5e1; font-size: .9rem; font-weight: 700; }
-.bet-row { display: flex; gap: 8px; }
+
+.slot-cell.spinning .slot-symbol {
+    animation: reelJitter .11s linear infinite;
+    filter: blur(1px);
+}
+
+.slot-cell.stopped {
+    animation: stopBounce .22s ease-out;
+}
+
+.slot-cell.winning {
+    border-color: #facc15;
+    background: linear-gradient(180deg, #fef3c7, #fff7cc 48%, #fde68a);
+    box-shadow: 0 0 0 2px #facc15, 0 0 16px #facc1590;
+    z-index: 2;
+}
+
+@keyframes reelJitter {
+    0% { transform: translateY(-5px) scale(.98); }
+    50% { transform: translateY(5px) scale(1.02); }
+    100% { transform: translateY(-5px) scale(.98); }
+}
+
+@keyframes stopBounce {
+    0% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+}
+
+.payline-label {
+    margin: 12px 0 0;
+    text-align: center;
+    color: #fde68a;
+    font-size: .82rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    margin-top: 21px;
+    align-items: end;
+}
+
+.bet-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #cbd5e1;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.bet-row {
+    display: flex;
+    gap: 8px;
+}
+
 input[type="number"] {
-    width: 100%; min-width: 0; padding: 12px 13px; border: 1px solid #64748b;
-    border-radius: 10px; background: #0b1220; color: white; font: inherit; font-weight: 700;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #64748b;
+    border-radius: 10px;
+    background: #0b1220;
+    color: white;
+    font: inherit;
+    font-weight: 700;
 }
-button { border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 800; transition: transform .15s, filter .15s; }
-button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
-button:active:not(:disabled) { transform: translateY(0); }
-button:disabled { cursor: not-allowed; opacity: .5; }
-.bet-adjust { padding: 0 13px; background: #334155; color: white; }
-.max-button { padding: 0 14px; background: #075985; color: white; }
+
+button {
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    transition: transform .15s, filter .15s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.bet-adjust {
+    padding: 0 13px;
+    background: #334155;
+    color: white;
+}
+
+.max-button {
+    padding: 0 14px;
+    background: #075985;
+    color: white;
+}
+
 .spin-button {
-    min-width: 150px; padding: 13px 22px;
-    background: linear-gradient(135deg, #fbbf24, #f97316); color: #211304;
-    font-size: 1.08rem; box-shadow: 0 5px 0 #9a3412, 0 8px 20px #f9731633;
+    min-width: 150px;
+    padding: 13px 22px;
+    background: linear-gradient(135deg, #fbbf24, #f97316);
+    color: #211304;
+    font-size: 1.08rem;
+    box-shadow: 0 5px 0 #9a3412, 0 8px 20px #f9731633;
 }
-.spin-button:disabled { box-shadow: none; }
+
+.spin-button:disabled {
+    box-shadow: none;
+}
+
 .status-box {
-    margin-top: 22px; padding: 15px 14px; min-height: 78px; display: flex;
-    flex-direction: column; justify-content: center; align-items: center; gap: 4px;
-    border: 1px solid #475569; border-radius: 13px; background: #0b1220a6; text-align: center;
+    margin-top: 22px;
+    padding: 15px 14px;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #475569;
+    border-radius: 13px;
+    background: #0b1220a6;
+    text-align: center;
 }
-#statusTitle { font-size: 1.15rem; font-weight: 900; }
-#statusDetail { color: #aab6c8; font-size: .92rem; line-height: 1.5; }
-.status-box.win { border-color: #10b981; background: #064e3b40; }
-.status-box.win #statusTitle { color: var(--green); }
-.status-box.loss #statusTitle { color: #cbd5e1; }
-.paytable { margin-top: 24px; }
-.paytable h2 { margin: 0 0 12px; font-size: 1.05rem; }
-.paytable-note { color: #9ca3af; font-size: .8rem; font-weight: 400; }
-.paytable-table { width: 100%; border-collapse: separate; border-spacing: 0 5px; font-size: .9rem; }
-.paytable-table th { color: #cbd5e1; font-size: .8rem; padding: 5px 7px; text-align: center; }
-.paytable-table th:first-child { text-align: left; }
-.paytable-table td { padding: 9px 8px; text-align: center; background: #111827a8; border-top: 1px solid #374151; border-bottom: 1px solid #374151; }
-.paytable-table td:first-child { text-align: left; border-left: 1px solid #374151; border-radius: 9px 0 0 9px; white-space: nowrap; }
-.paytable-table td:last-child { border-right: 1px solid #374151; border-radius: 0 9px 9px 0; }
-.paytable-table strong { color: #fcd34d; }
-.rules { margin: 13px 0 0; color: #9ca3af; font-size: .82rem; line-height: 1.5; }
-footer { margin-top: 19px; color: #6b7280; text-align: center; font-size: .78rem; }
+
+#statusTitle {
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+#statusDetail {
+    color: #aab6c8;
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+.status-box.win {
+    border-color: #10b981;
+    background: #064e3b40;
+}
+
+.status-box.win #statusTitle {
+    color: var(--green);
+}
+
+.status-box.loss #statusTitle {
+    color: #cbd5e1;
+}
+
+.paytable {
+    margin-top: 24px;
+}
+
+.paytable h2 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+
+.paytable-note {
+    color: #9ca3af;
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.paytable-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    font-size: .9rem;
+}
+
+.paytable-table th {
+    color: #cbd5e1;
+    font-size: .8rem;
+    padding: 5px 7px;
+    text-align: center;
+}
+
+.paytable-table th:first-child {
+    text-align: left;
+}
+
+.paytable-table td {
+    padding: 9px 8px;
+    text-align: center;
+    background: #111827a8;
+    border-top: 1px solid #374151;
+    border-bottom: 1px solid #374151;
+}
+
+.paytable-table td:first-child {
+    text-align: left;
+    border-left: 1px solid #374151;
+    border-radius: 9px 0 0 9px;
+    white-space: nowrap;
+}
+
+.paytable-table td:last-child {
+    border-right: 1px solid #374151;
+    border-radius: 0 9px 9px 0;
+}
+
+.paytable-table strong {
+    color: #fcd34d;
+}
+
+.rules {
+    margin: 13px 0 0;
+    color: #9ca3af;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+footer {
+    margin-top: 19px;
+    color: #6b7280;
+    text-align: center;
+    font-size: .78rem;
+}
+
+/* 지급 점수 카운터 및 특수 효과 */
+
+.payout-counter-wrap {
+    margin: 0 0 12px;
+    padding: 11px 10px 13px;
+    border: 2px solid #fbbf24;
+    border-radius: 14px;
+    background: radial-gradient(ellipse at top, #422006, #090e18 80%);
+    box-shadow: 0 0 22px #f59e0b30, inset 0 0 14px #000a;
+    text-align: center;
+}
+
+.payout-counter-label {
+    color: #fde68a;
+    font-size: .76rem;
+    font-weight: 1000;
+    letter-spacing: .22em;
+}
+
+#payoutCounter {
+    margin-top: 2px;
+    color: #fef3c7;
+    font-size: clamp(2rem, 8vw, 3.65rem);
+    line-height: 1.12;
+    font-weight: 1000;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 8px #f59e0b, 0 0 24px #f59e0b77;
+}
+
+#payoutCounter.payout-counting {
+    animation: payoutPulse .35s ease-in-out infinite alternate;
+}
+
+@keyframes payoutPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.025); }
+}
+
+.slot-cell.spinning .slot-symbol {
+    animation: reelScrollDown .12s linear infinite !important;
+    filter: blur(1.5px);
+    will-change: transform;
+}
+
+@keyframes reelScrollDown {
+    0% {
+        transform: translateY(-140%);
+        opacity: .35;
+    }
+    100% {
+        transform: translateY(140%);
+        opacity: .95;
+    }
+}
+
+.slot-cell .slot-badge {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    top: 3px;
+    right: 3px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    font-size: clamp(.34rem, 1.3vw, .58rem);
+    line-height: 1.1;
+    letter-spacing: .02em;
+    font-weight: 1000;
+    color: #fff;
+    text-shadow: 0 1px 2px #0009;
+    pointer-events: none;
+}
+
+.slot-cell.special-freeSpin {
+    border-color: #22d3ee !important;
+    background: radial-gradient(circle at 50% 35%, #ecfeff, #67e8f9 55%, #0e7490) !important;
+    box-shadow: inset 0 0 16px #0891b255, 0 0 13px #22d3eea8 !important;
+}
+
+.special-freeSpin .slot-badge {
+    display: block !important;
+    background: #0891b2;
+}
+
+.slot-cell.special-jackpot {
+    border-color: #fbbf24 !important;
+    background: radial-gradient(circle at 50% 35%, #fff7ad, #f59e0b 58%, #b91c1c) !important;
+    box-shadow: inset 0 0 18px #b4530988, 0 0 16px #fbbf24dd !important;
+}
+
+.special-jackpot .slot-badge {
+    display: block !important;
+    background: #b91c1c;
+}
+
+.slot-cell.special-multiplier {
+    border-color: #c084fc !important;
+    background: radial-gradient(circle at 50% 35%, #faf5ff, #d8b4fe 52%, #7e22ce) !important;
+    box-shadow: inset 0 0 16px #7e22ce66, 0 0 14px #c084fcaa !important;
+}
+
+.special-multiplier .slot-badge {
+    display: block !important;
+    background: #7e22ce;
+}
+
+.slot-cell.special-wild {
+    border-color: #4ade80 !important;
+    background: conic-gradient(from 45deg, #fef08a, #86efac, #67e8f9, #c4b5fd, #f9a8d4, #fef08a) !important;
+    box-shadow: inset 0 0 18px #16a34a66, 0 0 15px #4ade80bb !important;
+}
+
+.special-wild .slot-badge {
+    display: block !important;
+    background: #15803d;
+}
+
+.slot-cell.special-freeSpin:not(.spinning),
+.slot-cell.special-jackpot:not(.spinning),
+.slot-cell.special-multiplier:not(.spinning),
+.slot-cell.special-wild:not(.spinning) {
+    animation: specialGlow 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes specialGlow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.15); }
+}
+
+.slot-cell.stopped {
+    animation: stopBounce .22s ease-out;
+}
+
+.slot-cell.winning {
+    border-color: #facc15 !important;
+    background: linear-gradient(180deg, #fef3c7, #fff7cc 48%, #fde68a) !important;
+    box-shadow: 0 0 0 2px #facc15, 0 0 18px #facc1590 !important;
+    z-index: 2;
+}
+
+.bonus-panel {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 14px;
+    text-align: center;
+    border: 2px solid #64748b;
+    background: linear-gradient(135deg, #111827, #1e293b);
+    box-shadow: 0 8px 25px #0004;
+}
+
+.bonus-panel[hidden] {
+    display: none !important;
+}
+
+.bonus-panel.jackpot-mode {
+    border-color: #fbbf24;
+    background: linear-gradient(135deg, #451a03, #7f1d1d, #451a03);
+    box-shadow: 0 0 24px #f59e0b55;
+}
+
+.bonus-panel.multiplier-mode {
+    border-color: #c084fc;
+    background: linear-gradient(135deg, #2e1065, #3b0764);
+}
+
+.bonus-panel.free-spin-mode {
+    border-color: #22d3ee;
+    background: linear-gradient(135deg, #083344, #164e63);
+}
+
+.bonus-title {
+    font-size: 1.15rem;
+    font-weight: 1000;
+    letter-spacing: .04em;
+}
+
+.bonus-detail {
+    margin-top: 7px;
+    color: #e2e8f0;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+.mini-multiplier-reel {
+    display: inline-grid;
+    place-items: center;
+    min-width: 92px;
+    min-height: 54px;
+    margin-top: 11px;
+    padding: 7px 16px;
+    border-radius: 12px;
+    border: 2px solid #fbbf24;
+    background: #090e18;
+    color: #fef08a;
+    font-size: 1.5rem;
+    font-weight: 1000;
+    text-shadow: 0 0 12px #f59e0b;
+    box-shadow: inset 0 0 13px #000b, 0 0 12px #f59e0b44;
+}
+
+.mini-multiplier-reel.rolling {
+    animation: miniRoll .12s linear infinite;
+}
+
+.mini-multiplier-reel.landed {
+    animation: miniLand .35s ease-out;
+}
+
+@keyframes miniRoll {
+    0% { transform: translateY(-3px); filter: blur(1px); }
+    100% { transform: translateY(3px); filter: blur(1px); }
+}
+
+@keyframes miniLand {
+    0% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.confetti-overlay {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -18px;
+    opacity: .98;
+    animation: confettiDrop var(--duration, 3.5s) cubic-bezier(.15,.65,.35,1) var(--delay, 0s) forwards;
+}
+
+@keyframes confettiDrop {
+    0% {
+        transform: translate3d(0,-5vh,0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(var(--drift, 0px),110vh,0) rotate(900deg);
+        opacity: .1;
+    }
+}
+
+.status-box.jackpot {
+    border-color: #fbbf24;
+    background: #78350f44;
+}
+
+.status-box.jackpot #statusTitle {
+    color: #fbbf24;
+}
+
+.status-box.free-spin {
+    border-color: #22d3ee;
+    background: #164e6344;
+}
+
+.status-box.free-spin #statusTitle {
+    color: #67e8f9;
+}
+
 @media (max-width: 560px) {
-    body { padding: 68px 9px 22px; }
-    .close-button { top: 13px; left: 12px; width: 36px; height: 36px; }
-    .machine-card { padding: 11px; border-radius: 17px; }
-    .machine-rim { padding: 6px; border-width: 2px; }
-    .slot-grid { gap: 5px; padding: 6px; }
-    .slot-cell { border-width: 1px; border-radius: 7px; }
-    .slot-symbol { font-size: clamp(1.25rem, 7.2vw, 2.3rem); }
-    .controls { grid-template-columns: 1fr; }
-    .spin-button { width: 100%; }
-    .bet-row { gap: 5px; }
-    .bet-adjust, .max-button { padding: 0 9px; }
-    .paytable-table { font-size: .8rem; }
-    .paytable-table td { padding: 8px 5px; }
+    body {
+        padding: 68px 9px 22px;
+    }
+
+    .close-button {
+        top: 13px;
+        left: 12px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .machine-card {
+        padding: 11px;
+        border-radius: 17px;
+    }
+
+    .machine-rim {
+        padding: 6px;
+        border-width: 2px;
+    }
+
+    .slot-grid {
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .slot-cell {
+        border-width: 1px;
+        border-radius: 7px;
+    }
+
+    .slot-symbol {
+        font-size: clamp(1.25rem, 7.2vw, 2.3rem);
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .spin-button {
+        width: 100%;
+    }
+
+    .bet-row {
+        gap: 5px;
+    }
+
+    .bet-adjust,
+    .max-button {
+        padding: 0 9px;
+    }
+
+    .paytable-table {
+        font-size: .8rem;
+    }
+
+    .paytable-table td {
+        padding: 8px 5px;
+    }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    #payoutCounter.payout-counting {
+        animation: none;
+    }
 }
 </style>
 </head>
+
 <body>
-<a href="../../index.html" class="close-button" aria-label="Back to Bored Games">&times;</a>
+
+<a href="../../index.html" class="close-button" aria-label="게임 목록으로 돌아가기">&times;</a>
 
 <header class="page-heading">
-    <h1>🎰 5×3 룰렛</h1>
-    <p>Five reels, three rows, and three chances to hit a winning line.</p>
+    <h1>🎰 5×3 슬롯 머신</h1>
+    <p>5개의 세로 칸과 3개의 가로 줄에서 같은 문양을 맞춰 보세요!</p>
 </header>
 
 <main class="machine-card">
-    <section class="machine-rim" aria-label="Five-column, three-row slot machine">
-        <div class="slot-grid" id="slotGrid" aria-label="Slot symbols arranged in five columns and three rows"></div>
-        <p class="payline-label">— 3 HORIZONTAL PAYLINES —</p>
+
+    <section class="machine-rim" aria-label="5열 3행 슬롯 머신">
+        <div class="slot-grid" id="slotGrid" aria-label="5열 3행 슬롯 문양"></div>
+        <p class="payline-label">— 같은 문양을 맞추세요 —</p>
     </section>
 
-    <section class="controls" aria-label="Bet controls">
+    <section class="controls" aria-label="게임 조작">
         <div>
-            <label class="bet-label" for="betInput">Input amount</label>
+            <label class="bet-label" for="betInput">점수 계산 기준 칩 개수</label>
             <div class="bet-row">
-                <input id="betInput" type="number" min="1" step="1" value="5" inputmode="numeric">
+                <input
+                    id="betInput"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="5"
+                    inputmode="numeric"
+                >
             </div>
-            <p id="wagerPreview" class="rules" style="margin-top:7px">베팅하고 를렛을 돌리세요.</p>
+            <p id="wagerPreview" class="rules" style="margin-top:7px">
+                점수 계산 기준을 입력하고 슬롯을 돌리세요.
+            </p>
         </div>
-        <button type="button" id="spinButton" class="spin-button" onclick="spinSlots()">돌리기 🎰</button>
+
+        <button type="button" id="spinButton" class="spin-button" onclick="spinSlots()">
+            돌리기 🎰
+        </button>
     </section>
 
     <div id="statusBox" class="status-box" role="status" aria-live="polite">
-        <div id="statusTitle">돌릴 준비 되셨나요?</div>
-        <div id="statusDetail">Choose your bet per line and hit SPIN.</div>
+        <div id="statusTitle">돌릴 준비가 되셨나요?</div>
+        <div id="statusDetail">점수 계산 기준을 입력하고 돌리기 버튼을 눌러 보세요.</div>
     </div>
 
     <section class="paytable">
-        <h2>Paytable <span class="paytable-note">(per winning line)</span></h2>
-        <table class="paytable-table">
-            <thead><tr><th>Symbol</th><th>3 in a row</th><th>4 in a row</th><th>5 in a row</th></tr></thead>
-            <tbody>
-                <tr><td>7️⃣ Seven</td><td><strong>30×</strong></td><td><strong>60×</strong></td><td><strong>150×</strong></td></tr>
-                <tr><td>💎 Diamond</td><td><strong>15×</strong></td><td><strong>30×</strong></td><td><strong>75×</strong></td></tr>
-                <tr><td>🔔 Bell</td><td><strong>8×</strong></td><td><strong>16×</strong></td><td><strong>40×</strong></td></tr>
-                <tr><td>⭐ Star</td><td><strong>5×</strong></td><td><strong>10×</strong></td><td><strong>25×</strong></td></tr>
-                <tr><td>🍒 Cherries</td><td><strong>4×</strong></td><td><strong>8×</strong></td><td><strong>20×</strong></td></tr>
-                <tr><td>🍋 Lemon</td><td><strong>3×</strong></td><td><strong>6×</strong></td><td><strong>15×</strong></td></tr>
-            </tbody>
-        </table>
-        <p class="rules">A line wins when 3, 4, or 5 matching symbols connect from the leftmost column on the same row. Each of the three horizontal rows is checked separately. The listed multiplier is applied to your bet per line. The total wager is your bet × 3 lines. All payouts go to your shared gem balance.</p>
-    </section>
-</main>
-<footer>Bored Games · Good luck, have fun.</footer>
+        <h2>당첨 배율표 <span class="paytable-note">(문양별 기본 배율)</span></h2>
 
-<!-- Keep using the shared wallet so every game reads and updates the same gem balance. -->
+        <table class="paytable-table">
+            <thead>
+                <tr>
+                    <th>문양</th>
+                    <th>5~6개</th>
+                    <th>7~9개</th>
+                    <th>10~12개</th>
+                    <th>13개 이상</th>
+                </tr>
+            </thead>
+
+            <tbody></tbody>
+        </table>
+
+        <p class="rules">
+            와일드는 모든 일반 문양을 대신할 수 있습니다.
+            무료 스핀 문양이 3개 이상 나오면 무료 스핀 3회,
+            잭팟 문양이 3개 이상 나오면 잭팟 모드,
+            배수 문양이 3개 이상 나오면 배수 보너스가 발동합니다.
+            당첨금은 입력한 칩 개수와 문양의 배율에 따라 계산됩니다.
+            이 게임의 칩은 실제 화폐가 아닌 게임 점수입니다.
+        </p>
+    </section>
+
+</main>
+
+<footer>보어드 게임 · 즐겁게 플레이하세요!</footer>
+
 <script>
 const ROWS = 3;
 const COLUMNS = 5;
@@ -194,35 +788,46 @@ const MIN_BET = 1;
 const REEL_STOP_GAP = 550;
 const AFTER_REELS_PAUSE = 700;
 
+// ==================================================
+// 문양 설정
+// ==================================================
+
+// 일반 문양
 const NORMAL_SYMBOLS = [
-    { type: "normal", icon: "7️⃣", label: "Seven", multiplier: 1.5, weight: 1 },
-    { type: "normal", icon: "💎", label: "Diamond", multiplier: 1.4, weight: 2 },
-    { type: "normal", icon: "👑", label: "Crown", multiplier: 1.4, weight: 2 },
-    { type: "normal", icon: "🔔", label: "Bell", multiplier: 1.3, weight: 3 },
-    { type: "normal", icon: "⭐", label: "Star", multiplier: 1.2, weight: 4 },
-    { type: "normal", icon: "🍒", label: "Cherries", multiplier: 1.1, weight: 6 },
-    { type: "normal", icon: "🍋", label: "Lemon", multiplier: 1.1, weight: 6 }
+    { type: "normal", icon: "7️⃣", label: "세븐", multiplier: 1.5, weight: 1 },
+    { type: "normal", icon: "💎", label: "다이아몬드", multiplier: 1.4, weight: 2 },
+    { type: "normal", icon: "👑", label: "왕관", multiplier: 1.4, weight: 2 },
+    { type: "normal", icon: "🔔", label: "종", multiplier: 1.3, weight: 3 },
+    { type: "normal", icon: "⭐", label: "별", multiplier: 1.2, weight: 4 },
+
+    // 과일 문양
+    { type: "normal", icon: "🍒", label: "체리", multiplier: 1.1, weight: 6 },
+    { type: "normal", icon: "🍋", label: "레몬", multiplier: 1.1, weight: 6 },
+    { type: "normal", icon: "🍉", label: "수박", multiplier: 1.1, weight: 6 },
+    { type: "normal", icon: "🍇", label: "포도", multiplier: 1.1, weight: 6 }
 ];
 
+// 특수 문양
 const SPECIAL_SYMBOLS = [
-    { type: "freeSpin", icon: "🎟️", label: "Free Spins", weight: 1, badge: "FREE" },
-    { type: "jackpot", icon: "💰", label: "Jackpot", weight: 1, badge: "JACKPOT" },
-    { type: "multiplier", icon: "✖️", label: "Multiplier", weight: 2, badge: "MULTI" },
-    { type: "wild", icon: "🃏", label: "Wild", weight: 3, badge: "WILD" }
+    { type: "freeSpin", icon: "🎟️", label: "무료 스핀", weight: 1, badge: "무료" },
+    { type: "jackpot", icon: "💰", label: "잭팟", weight: 1, badge: "잭팟" },
+    { type: "multiplier", icon: "✖️", label: "배수", weight: 2, badge: "배수" },
+    { type: "wild", icon: "🃏", label: "와일드", weight: 3, badge: "와일드" }
 ];
 
 const ALL_SYMBOLS = [...NORMAL_SYMBOLS, ...SPECIAL_SYMBOLS];
 
+// 잭팟 보너스에서 등장하는 문양
 const NORMAL_REROLL_SYMBOLS = [
     ...NORMAL_SYMBOLS,
     SPECIAL_SYMBOLS.find(s => s.type === "wild")
 ];
 
 const JACKPOT_SYMBOLS = NORMAL_SYMBOLS.filter(
-    s => ["Seven", "Diamond", "Crown"].includes(s.label)
+    s => ["세븐", "다이아몬드", "왕관"].includes(s.label)
 );
 
-// Match 5–6, 7–9, 10–12, or 13–15 symbols.
+// 일치한 문양 개수에 따른 추가 배율
 const MATCH_TIERS = [
     { min: 5, multiplier: 1 },
     { min: 7, multiplier: 1.2 },
@@ -230,7 +835,11 @@ const MATCH_TIERS = [
     { min: 13, multiplier: 5 }
 ];
 
-const MINI_MULTIPLIERS = [1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2];
+// 미니 배수 룰렛에 등장하는 배율
+const MINI_MULTIPLIERS = [
+    1.1, 1.2, 1.3, 1.4, 1.5,
+    1.6, 1.7, 1.8, 1.9, 2
+];
 
 const SPECIAL_CLASSES = [
     "special-freeSpin",
@@ -239,10 +848,15 @@ const SPECIAL_CLASSES = [
     "special-wild"
 ];
 
+// ==================================================
+// HTML 요소
+// ==================================================
+
 const slotGrid = document.getElementById("slotGrid");
 const betInput = document.getElementById("betInput");
 const spinButton = document.getElementById("spinButton");
 const wagerPreview = document.getElementById("wagerPreview");
+
 const statusBox = document.getElementById("statusBox");
 const statusTitle = document.getElementById("statusTitle");
 const statusDetail = document.getElementById("statusDetail");
@@ -251,352 +865,88 @@ const cellsByColumn = [];
 
 let slotCells = [];
 let isSpinning = false;
+
 let freeSpins = 0;
 let freeSpinBet = null;
+
 let audioContext = null;
 let payoutCounterValue = 0;
 
 // ==================================================
-// PAYOUT COUNTER AND VISUAL EFFECTS
+// 지급 점수 카운터
 // ==================================================
 
-const counterStyle = document.createElement("style");
-
-counterStyle.textContent = `
-    .payout-counter-wrap {
-        margin: 0 0 12px;
-        padding: 11px 10px 13px;
-        border: 2px solid #fbbf24;
-        border-radius: 14px;
-        background: radial-gradient(ellipse at top, #422006, #090e18 80%);
-        box-shadow: 0 0 22px #f59e0b30, inset 0 0 14px #000a;
-        text-align: center;
-    }
-
-    .payout-counter-label {
-        color: #fde68a;
-        font-size: .76rem;
-        font-weight: 1000;
-        letter-spacing: .22em;
-        text-transform: uppercase;
-    }
-
-    #payoutCounter {
-        margin-top: 2px;
-        color: #fef3c7;
-        font-size: clamp(2rem, 8vw, 3.65rem);
-        line-height: 1.12;
-        font-weight: 1000;
-        font-variant-numeric: tabular-nums;
-        text-shadow: 0 0 8px #f59e0b, 0 0 24px #f59e0b77;
-    }
-
-    #payoutCounter.payout-counting {
-        animation: payoutPulse .35s ease-in-out infinite alternate;
-    }
-
-    @keyframes payoutPulse {
-        from { transform: scale(1); }
-        to { transform: scale(1.025); }
-    }
-
-    .slot-cell.spinning .slot-symbol {
-        animation: reelScrollDown .12s linear infinite !important;
-        filter: blur(1.5px);
-        will-change: transform;
-    }
-
-    @keyframes reelScrollDown {
-        0% {
-            transform: translateY(-140%);
-            opacity: .35;
-        }
-        100% {
-            transform: translateY(140%);
-            opacity: .95;
-        }
-    }
-
-    .slot-cell .slot-badge {
-        display: none;
-        position: absolute;
-        z-index: 3;
-        top: 3px;
-        right: 3px;
-        padding: 2px 4px;
-        border-radius: 4px;
-        font-size: clamp(.34rem, 1.3vw, .58rem);
-        line-height: 1.1;
-        letter-spacing: .02em;
-        font-weight: 1000;
-        color: #fff;
-        text-shadow: 0 1px 2px #0009;
-        pointer-events: none;
-    }
-
-    .slot-cell.special-freeSpin {
-        border-color: #22d3ee !important;
-        background: radial-gradient(circle at 50% 35%, #ecfeff, #67e8f9 55%, #0e7490) !important;
-        box-shadow: inset 0 0 16px #0891b255, 0 0 13px #22d3eea8 !important;
-    }
-
-    .special-freeSpin .slot-badge {
-        display: block !important;
-        background: #0891b2;
-    }
-
-    .slot-cell.special-jackpot {
-        border-color: #fbbf24 !important;
-        background: radial-gradient(circle at 50% 35%, #fff7ad, #f59e0b 58%, #b91c1c) !important;
-        box-shadow: inset 0 0 18px #b4530988, 0 0 16px #fbbf24dd !important;
-    }
-
-    .special-jackpot .slot-badge {
-        display: block !important;
-        background: #b91c1c;
-    }
-
-    .slot-cell.special-multiplier {
-        border-color: #c084fc !important;
-        background: radial-gradient(circle at 50% 35%, #faf5ff, #d8b4fe 52%, #7e22ce) !important;
-        box-shadow: inset 0 0 16px #7e22ce66, 0 0 14px #c084fcaa !important;
-    }
-
-    .special-multiplier .slot-badge {
-        display: block !important;
-        background: #7e22ce;
-    }
-
-    .slot-cell.special-wild {
-        border-color: #4ade80 !important;
-        background: conic-gradient(from 45deg, #fef08a, #86efac, #67e8f9, #c4b5fd, #f9a8d4, #fef08a) !important;
-        box-shadow: inset 0 0 18px #16a34a66, 0 0 15px #4ade80bb !important;
-    }
-
-    .special-wild .slot-badge {
-        display: block !important;
-        background: #15803d;
-    }
-
-    .slot-cell.special-freeSpin:not(.spinning),
-    .slot-cell.special-jackpot:not(.spinning),
-    .slot-cell.special-multiplier:not(.spinning),
-    .slot-cell.special-wild:not(.spinning) {
-        animation: specialGlow 1.1s ease-in-out infinite alternate;
-    }
-
-    @keyframes specialGlow {
-        from { filter: brightness(1); }
-        to { filter: brightness(1.15); }
-    }
-
-    .slot-cell.stopped {
-        animation: stopBounce .22s ease-out;
-    }
-
-    .slot-cell.winning {
-        border-color: #facc15 !important;
-        background: linear-gradient(180deg, #fef3c7, #fff7cc 48%, #fde68a) !important;
-        box-shadow: 0 0 0 2px #facc15, 0 0 18px #facc1590 !important;
-        z-index: 2;
-    }
-
-    @keyframes stopBounce {
-        0% { transform: scale(1.04); }
-        100% { transform: scale(1); }
-    }
-
-    .bonus-panel {
-        margin-top: 16px;
-        padding: 16px;
-        border-radius: 14px;
-        text-align: center;
-        border: 2px solid #64748b;
-        background: linear-gradient(135deg, #111827, #1e293b);
-        box-shadow: 0 8px 25px #0004;
-    }
-
-    .bonus-panel[hidden] {
-        display: none !important;
-    }
-
-    .bonus-panel.jackpot-mode {
-        border-color: #fbbf24;
-        background: linear-gradient(135deg, #451a03, #7f1d1d, #451a03);
-        box-shadow: 0 0 24px #f59e0b55;
-    }
-
-    .bonus-panel.multiplier-mode {
-        border-color: #c084fc;
-        background: linear-gradient(135deg, #2e1065, #3b0764);
-    }
-
-    .bonus-panel.free-spin-mode {
-        border-color: #22d3ee;
-        background: linear-gradient(135deg, #083344, #164e63);
-    }
-
-    .bonus-title {
-        font-size: 1.15rem;
-        font-weight: 1000;
-        letter-spacing: .04em;
-    }
-
-    .bonus-detail {
-        margin-top: 7px;
-        color: #e2e8f0;
-        font-size: .9rem;
-        line-height: 1.5;
-    }
-
-    .mini-multiplier-reel {
-        display: inline-grid;
-        place-items: center;
-        min-width: 92px;
-        min-height: 54px;
-        margin-top: 11px;
-        padding: 7px 16px;
-        border-radius: 12px;
-        border: 2px solid #fbbf24;
-        background: #090e18;
-        color: #fef08a;
-        font-size: 1.5rem;
-        font-weight: 1000;
-        text-shadow: 0 0 12px #f59e0b;
-        box-shadow: inset 0 0 13px #000b, 0 0 12px #f59e0b44;
-    }
-
-    .mini-multiplier-reel.rolling {
-        animation: miniRoll .12s linear infinite;
-    }
-
-    .mini-multiplier-reel.landed {
-        animation: miniLand .35s ease-out;
-    }
-
-    @keyframes miniRoll {
-        0% { transform: translateY(-3px); filter: blur(1px); }
-        100% { transform: translateY(3px); filter: blur(1px); }
-    }
-
-    @keyframes miniLand {
-        0% { transform: scale(1.3); }
-        100% { transform: scale(1); }
-    }
-
-    .confetti-overlay {
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-        z-index: 99999;
-    }
-
-    .confetti-piece {
-        position: absolute;
-        top: -18px;
-        opacity: .98;
-        animation: confettiDrop var(--duration, 3.5s) cubic-bezier(.15,.65,.35,1) var(--delay, 0s) forwards;
-    }
-
-    @keyframes confettiDrop {
-        0% {
-            transform: translate3d(0,-5vh,0) rotate(0deg);
-            opacity: 1;
-        }
-        100% {
-            transform: translate3d(var(--drift, 0px),110vh,0) rotate(900deg);
-            opacity: .1;
-        }
-    }
-
-    .status-box.jackpot {
-        border-color: #fbbf24;
-        background: #78350f44;
-    }
-
-    .status-box.jackpot #statusTitle {
-        color: #fbbf24;
-    }
-
-    .status-box.free-spin {
-        border-color: #22d3ee;
-        background: #164e6344;
-    }
-
-    .status-box.free-spin #statusTitle {
-        color: #67e8f9;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        #payoutCounter.payout-counting {
-            animation: none;
-        }
-    }
-`;
-
-document.head.appendChild(counterStyle);
-
-// Insert the large payout counter immediately above the slot reels.
 const payoutCounterWrap = document.createElement("div");
+
 payoutCounterWrap.className = "payout-counter-wrap";
+
 payoutCounterWrap.innerHTML = `
-    <div class="payout-counter-label">Total payout</div>
-    <div id="payoutCounter" aria-live="polite" aria-atomic="true">0 points</div>
+    <div class="payout-counter-label">총 획득 점수</div>
+    <div id="payoutCounter" aria-live="polite" aria-atomic="true">0 칩</div>
 `;
 
 slotGrid.parentNode.insertBefore(payoutCounterWrap, slotGrid);
 
 const payoutCounter = document.getElementById("payoutCounter");
 
-// Update instructions and payout table.
+// ==================================================
+// 화면 문구 설정
+// ==================================================
+
 document.querySelector(".page-heading p").textContent =
-    "5×3 슬롯 머신: 같은 모양이 5개 이상이 나오면 우승. 와일드 카드는 모든 일반 문양을 대체할 수 있습니다.";
+    "5×3 슬롯 머신: 같은 문양이 5개 이상 나오면 당첨됩니다. 와일드는 모든 일반 문양을 대신할 수 있습니다.";
 
 document.querySelector(".payline-label").textContent =
-    "— 같은 모양을 맞추세요 —";
+    "— 같은 문양을 맞추세요 —";
 
 document.querySelector('label[for="betInput"]').textContent =
-    "베팅 칩 개수";
+    "점수 계산 기준 칩 개수";
 
 document.querySelector(".paytable h2").innerHTML =
-    'Paytable <span class="paytable-note">(아무곳에서 모양 맞추기)</span>';
+    '당첨 배율표 <span class="paytable-note">(문양별 기본 배율)</span>';
 
+// 배율표 제목
 document.querySelector(".paytable-table thead").innerHTML = `
     <tr>
-        <th>모양</th>
-        <th>5–6 개</th>
-        <th>7–9 개</th>
-        <th>10–12 개</th>
-        <th>13+ 개</th>
+        <th>문양</th>
+        <th>5~6개</th>
+        <th>7~9개</th>
+        <th>10~12개</th>
+        <th>13개 이상</th>
     </tr>
 `;
 
-const roundUp1 = value => (Math.ceil(value * 10) / 10).toFixed(1);
+// 소수점 첫째 자리까지 올림
+const roundUp1 = value =>
+    (Math.ceil(value * 10) / 10).toFixed(1);
 
+// 일반 문양을 이용해 배율표 자동 생성
 document.querySelector(".paytable-table tbody").innerHTML =
     NORMAL_SYMBOLS.map(symbol => `
         <tr>
             <td>${symbol.icon} ${symbol.label}</td>
-            <td><strong>${roundUp1(symbol.multiplier * 1)}×</strong></td>
-            <td><strong>${roundUp1(symbol.multiplier * 1.2)}×</strong></td>
-            <td><strong>${roundUp1(symbol.multiplier * 2)}×</strong></td>
-            <td><strong>${roundUp1(symbol.multiplier * 5)}×</strong></td>
+            <td><strong>${roundUp1(symbol.multiplier * 1)}배</strong></td>
+            <td><strong>${roundUp1(symbol.multiplier * 1.2)}배</strong></td>
+            <td><strong>${roundUp1(symbol.multiplier * 2)}배</strong></td>
+            <td><strong>${roundUp1(symbol.multiplier * 5)}배</strong></td>
         </tr>
     `).join("");
 
-document.querySelector(".paytable .rules").textContent =
-    "와일드는 모든 모양을 대신 할 수 있습니다. 공짜 돌리기는 티켓 모양이 3개 나오면 발동; 잭팟은 돈주머니 모양이 3개 나오면 발동; 미니 잭팟은 곱하기 모양 3개 나오면 발동.";
+// ==================================================
+// 보너스 패널 생성
+// ==================================================
 
-// Build the bonus-mode panel.
 const bonusPanel = document.createElement("section");
+
 bonusPanel.className = "bonus-panel";
 bonusPanel.hidden = true;
+
 bonusPanel.innerHTML = `
     <div class="bonus-title" id="bonusTitle">보너스 모드</div>
     <div class="bonus-detail" id="bonusDetail"></div>
+
     <div class="mini-multiplier-reel" id="miniMultiplierReel" hidden aria-live="polite">
-        <span id="miniMultiplierValue">?×</span>
+        <span id="miniMultiplierValue">?배</span>
     </div>
 `;
 
@@ -604,27 +954,35 @@ statusBox.parentNode.insertBefore(bonusPanel, statusBox);
 
 const bonusTitle = document.getElementById("bonusTitle");
 const bonusDetail = document.getElementById("bonusDetail");
+
 const miniMultiplierReel = document.getElementById("miniMultiplierReel");
 const miniMultiplierValue = document.getElementById("miniMultiplierValue");
 
-// Build the 5 × 3 grid.
+// ==================================================
+// 5 × 3 슬롯 격자 생성
+// ==================================================
+
 slotGrid.innerHTML = "";
 cellsByColumn.length = 0;
 
 for (let row = 0; row < ROWS; row++) {
     for (let column = 0; column < COLUMNS; column++) {
         const cell = document.createElement("div");
+
         cell.className = "slot-cell";
+
         cell.setAttribute(
             "aria-label",
-            `Row ${row + 1}, column ${column + 1}`
+            `${row + 1}행 ${column + 1}열`
         );
 
         const symbolElement = document.createElement("span");
+
         symbolElement.className = "slot-symbol";
         symbolElement.setAttribute("aria-hidden", "true");
 
         const badge = document.createElement("span");
+
         badge.className = "slot-badge";
         badge.setAttribute("aria-hidden", "true");
 
@@ -635,6 +993,7 @@ for (let row = 0; row < ROWS; row++) {
 
 slotCells = Array.from(slotGrid.querySelectorAll(".slot-cell"));
 
+// 열별로 슬롯 요소 정리
 for (let column = 0; column < COLUMNS; column++) {
     cellsByColumn.push(
         Array.from(
@@ -649,7 +1008,7 @@ function sleep(ms) {
 }
 
 // ==================================================
-// SOUND PLAYING
+// 효과음
 // ==================================================
 
 function playSound(src) {
@@ -657,8 +1016,103 @@ function playSound(src) {
     audio.play().catch(() => {});
 }
 
+function ensureAudio() {
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return null;
+
+    try {
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        return audioContext;
+    } catch (_) {
+        return null;
+    }
+}
+
+function playNotes(notes, options = {}) {
+    const context = ensureAudio();
+
+    if (!context) return;
+
+    const wave = options.wave || "sine";
+    const volume = options.volume || 0.07;
+    const spacing = options.spacing || 0.09;
+    const duration = options.duration || 0.18;
+
+    const start = context.currentTime + 0.015;
+
+    notes.forEach((frequency, index) => {
+        const when = start + index * spacing;
+
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+
+        oscillator.type = wave;
+        oscillator.frequency.setValueAtTime(frequency, when);
+
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(volume, when + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        oscillator.start(when);
+        oscillator.stop(when + duration + 0.01);
+    });
+}
+
+function playSpecialAppearanceSound(type) {
+    const sounds = {
+        freeSpin: [784, 1046, 1318],
+        jackpot: [392, 523, 659, 988],
+        multiplier: [440, 660, 880],
+        wild: [587, 784]
+    };
+
+    // 잭팟과 배수는 별도의 효과음을 사용
+    if (type !== "jackpot" && type !== "multiplier") {
+        playNotes(sounds[type] || [440, 660], {
+            wave: "triangle",
+            volume: 0.055,
+            spacing: 0.055,
+            duration: 0.11
+        });
+    }
+
+    if (type === "jackpot") {
+        playSound("Jackpot 1.wav");
+    } else if (type === "multiplier") {
+        playSound("Credit Fit 1.wav");
+    }
+}
+
+function playFeatureSound(type) {
+    playSound("Bell ring.wav");
+}
+
+function playWinSound() {
+    playNotes(
+        [523.25, 659.25, 783.99],
+        {
+            wave: "triangle",
+            volume: 0.07,
+            spacing: 0.09,
+            duration: 0.22
+        }
+    );
+}
+
 // ==================================================
-// SYMBOL GENERATION
+// 문양 생성
 // ==================================================
 
 function weightedRandom(pool = ALL_SYMBOLS) {
@@ -690,26 +1144,34 @@ function randomGrid(pool = ALL_SYMBOLS) {
     );
 }
 
-function setCellSymbol(cell, symbol, playSound = false, row = 0, column = 0) {
+function setCellSymbol(
+    cell,
+    symbol,
+    playSound = false,
+    row = 0,
+    column = 0
+) {
     cell.classList.remove(...SPECIAL_CLASSES, "winning");
 
     cell.querySelector(".slot-symbol").textContent = symbol.icon;
 
     const badge = cell.querySelector(".slot-badge");
+
     const badgeText = {
-        freeSpin: "공짜",
+        freeSpin: "무료",
         jackpot: "잭팟",
-        multiplier: "미니",
+        multiplier: "배수",
         wild: "와일드"
     };
 
     badge.textContent = badgeText[symbol.type] || "";
+
     cell.dataset.symbolType = symbol.type;
     cell.dataset.symbolLabel = symbol.label;
 
     cell.setAttribute(
         "aria-label",
-        `Row ${row + 1}, column ${column + 1}: ${symbol.label}`
+        `${row + 1}행 ${column + 1}열: ${symbol.label}`
     );
 
     const specialClass = {
@@ -729,41 +1191,52 @@ function setCellSymbol(cell, symbol, playSound = false, row = 0, column = 0) {
 }
 
 // ==================================================
-// INPUT AND SPIN CONTROLS (NO CURRENCY SYSTEM)
+// 입력 및 게임 조작
 // ==================================================
 
 function formatAmount(amount) {
-    return Number(amount).toLocaleString();
+    return Number(amount).toLocaleString("ko-KR");
 }
 
 function getBetAmount() {
     const bet = Number(betInput.value);
-    if (!Number.isFinite(bet) || !Number.isInteger(bet) || bet < MIN_BET) {
+
+    if (
+        !Number.isFinite(bet) ||
+        !Number.isInteger(bet) ||
+        bet < MIN_BET
+    ) {
         return null;
     }
+
     return bet;
 }
 
 function updateWagerPreview() {
     const bet = getBetAmount();
+
     wagerPreview.textContent = bet === null
-        ? `최소 베팅은 ${MIN_BET} 칩 입니다.`
-        : `Input amount: ${formatAmount(bet)}.`;
+        ? `최소 ${MIN_BET}칩 이상의 정수를 입력하세요.`
+        : `당첨금 계산 기준: ${formatAmount(bet)}칩`;
 }
 
 function syncGameControls() {
     spinButton.disabled = isSpinning;
     betInput.disabled = isSpinning;
-    spinButton.textContent = isSpinning ? "돌리는 중…" : "돌리기 🎰";
+
+    spinButton.textContent = isSpinning
+        ? "회전 중…"
+        : "돌리기 🎰";
+
     updateWagerPreview();
 }
 
 // ==================================================
-// SMOOTH PAYOUT COUNTER
+// 획득 점수 카운터
 // ==================================================
 
 function renderPayoutCounter(value) {
-    payoutCounter.textContent = `${formatAmount(value)} points`;
+    payoutCounter.textContent = `${formatAmount(value)} 칩`;
 }
 
 function animatePayoutCounter(target, duration = 850) {
@@ -788,7 +1261,10 @@ function animatePayoutCounter(target, duration = 850) {
             );
 
             const eased = 1 - Math.pow(1 - progress, 3);
-            const value = Math.round(startValue + change * eased);
+
+            const value = Math.round(
+                startValue + change * eased
+            );
 
             renderPayoutCounter(value);
 
@@ -797,7 +1273,9 @@ function animatePayoutCounter(target, duration = 850) {
             } else {
                 payoutCounterValue = target;
                 renderPayoutCounter(target);
+
                 payoutCounter.classList.remove("payout-counting");
+
                 resolve();
             }
         }
@@ -807,112 +1285,24 @@ function animatePayoutCounter(target, duration = 850) {
 }
 
 // ==================================================
-// SOUND EFFECTS
-// ==================================================
-
-function ensureAudio() {
-    const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) return null;
-
-    try {
-        if (!audioContext) {
-            audioContext = new AudioContextClass();
-        }
-
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
-
-        return audioContext;
-    } catch (_) {
-        return null;
-    }
-}
-
-function playNotes(notes, options = {}) {
-    const context = ensureAudio();
-    if (!context) return;
-
-    const wave = options.wave || "sine";
-    const volume = options.volume || 0.07;
-    const spacing = options.spacing || 0.09;
-    const duration = options.duration || 0.18;
-    const start = context.currentTime + 0.015;
-
-    notes.forEach((frequency, index) => {
-        const when = start + index * spacing;
-        const oscillator = context.createOscillator();
-        const gain = context.createGain();
-
-        oscillator.type = wave;
-        oscillator.frequency.setValueAtTime(frequency, when);
-
-        gain.gain.setValueAtTime(0.0001, when);
-        gain.gain.exponentialRampToValueAtTime(volume, when + 0.018);
-        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
-
-        oscillator.connect(gain);
-        gain.connect(context.destination);
-
-        oscillator.start(when);
-        oscillator.stop(when + duration + 0.01);
-    });
-}
-
-function playSpecialAppearanceSound(type) {
-    const sounds = {
-        freeSpin: [784, 1046, 1318],
-        jackpot: [392, 523, 659, 988],
-        multiplier: [440, 660, 880],
-        wild: [587, 784]
-    };
-
-    if (type != "jackpot"||"multiplier"){
-    playNotes(sounds[type] || [440, 660], {
-        wave: type === "jackpot" ? "sawtooth" : "triangle",
-        volume: type === "jackpot" ? 0.045 : 0.055,
-        spacing: 0.055,
-        duration: 0.11
-    });
-    }
-
-    if(type == "jackpot"){
-        playSound("Jackpot 1.wav");
-    }
-    else if (type == "multiplier"){
-        playSound("Credit Fit 1.wav");
-    }
-}
-
-function playFeatureSound(type) {
-    playSound("Bell ring.wav");
-}
-
-function playWinSound() {
-    playNotes(
-        [523.25, 659.25, 783.99],
-        {
-            wave: "triangle",
-            volume: 0.07,
-            spacing: 0.09,
-            duration: 0.22
-        }
-    );
-}
-
-// ==================================================
-// CONFETTI
+// 폭죽 효과
 // ==================================================
 
 function launchConfetti(kind) {
     const palettes = {
-        jackpot: ["#fbbf24", "#f97316", "#ef4444", "#fff7ad", "#ffffff"],
-        freeSpin: ["#22d3ee", "#67e8f9", "#a5f3fc", "#ffffff", "#34d399"]
+        jackpot: [
+            "#fbbf24", "#f97316", "#ef4444",
+            "#fff7ad", "#ffffff"
+        ],
+
+        freeSpin: [
+            "#22d3ee", "#67e8f9",
+            "#a5f3fc", "#ffffff", "#34d399"
+        ]
     };
 
     const colors = palettes[kind] || palettes.jackpot;
+
     const overlay = document.createElement("div");
 
     overlay.className = "confetti-overlay";
@@ -922,11 +1312,15 @@ function launchConfetti(kind) {
         const piece = document.createElement("i");
 
         piece.className = "confetti-piece";
+
         piece.style.left = `${Math.random() * 100}%`;
+
         piece.style.background =
             colors[Math.floor(Math.random() * colors.length)];
+
         piece.style.width = `${5 + Math.random() * 8}px`;
         piece.style.height = `${8 + Math.random() * 10}px`;
+
         piece.style.borderRadius =
             Math.random() > 0.5 ? "50%" : "2px";
 
@@ -949,39 +1343,51 @@ function launchConfetti(kind) {
     }
 
     document.body.appendChild(overlay);
+
     window.setTimeout(() => overlay.remove(), 5200);
 }
 
 // ==================================================
-// STATUS AND BONUS PANEL
+// 결과 및 보너스 패널
 // ==================================================
 
 function showResult(title, detail, resultType = "") {
     statusTitle.textContent = title;
     statusDetail.textContent = detail;
+
     statusBox.className = `status-box ${resultType}`.trim();
 }
 
-function showBonusPanel(mode, title, detail, multiplier = null) {
+function showBonusPanel(
+    mode,
+    title,
+    detail,
+    multiplier = null
+) {
     bonusPanel.hidden = false;
     bonusPanel.className = `bonus-panel ${mode}-mode`;
+
     bonusTitle.textContent = title;
     bonusDetail.textContent = detail;
+
     miniMultiplierReel.hidden = multiplier === null;
 
     if (multiplier !== null) {
-        miniMultiplierValue.textContent = `${multiplier}×`;
+        miniMultiplierValue.textContent = `${multiplier}배`;
+
         miniMultiplierReel.classList.remove("rolling");
         miniMultiplierReel.classList.add("landed");
     }
 }
 
 function countType(result, type) {
-    return result.flat().filter(symbol => symbol.type === type).length;
+    return result.flat().filter(
+        symbol => symbol.type === type
+    ).length;
 }
 
 // ==================================================
-// PAYOUT CALCULATION WITH WILD CARDS
+// 당첨 계산 및 와일드 처리
 // ==================================================
 
 function getMatchTier(count) {
@@ -1000,15 +1406,21 @@ function symbolPayout(symbol, count, betAmount) {
     const tier = getMatchTier(count);
 
     return tier
-        ? Math.floor(betAmount * symbol.multiplier * tier.multiplier)
+        ? Math.floor(
+            betAmount *
+            symbol.multiplier *
+            tier.multiplier
+        )
         : 0;
 }
 
-// Assign each Wild to at most one regular-symbol group.
-// Dynamic programming selects the allocation with the highest combined payout.
+// 와일드를 일반 문양 중 하나로 배정하여
+// 전체 당첨금이 가장 커지는 조합을 선택한다.
 function evaluateWins(result, betAmount) {
     const naturalCounts = new Map(
-        NORMAL_SYMBOLS.map(symbol => [symbol.label, 0])
+        NORMAL_SYMBOLS.map(
+            symbol => [symbol.label, 0]
+        )
     );
 
     let wildCount = 0;
@@ -1028,11 +1440,17 @@ function evaluateWins(result, betAmount) {
     });
 
     let dp = Array(wildCount + 1).fill(null);
-    dp[0] = { total: 0, choices: [] };
+
+    dp[0] = {
+        total: 0,
+        choices: []
+    };
 
     for (const symbol of NORMAL_SYMBOLS) {
         const next = Array(wildCount + 1).fill(null);
-        const naturalCount = naturalCounts.get(symbol.label) || 0;
+
+        const naturalCount =
+            naturalCounts.get(symbol.label) || 0;
 
         for (let used = 0; used <= wildCount; used++) {
             if (!dp[used]) continue;
@@ -1075,7 +1493,10 @@ function evaluateWins(result, betAmount) {
         dp = next;
     }
 
-    let best = { total: 0, choices: [] };
+    let best = {
+        total: 0,
+        choices: []
+    };
 
     dp.forEach(state => {
         if (state && state.total > best.total) {
@@ -1089,13 +1510,22 @@ function evaluateWins(result, betAmount) {
 
     return {
         wins,
-        totalPayout: wins.reduce((sum, win) => sum + win.payout, 0),
+        totalPayout: wins.reduce(
+            (sum, win) => sum + win.payout,
+            0
+        ),
         wildCount
     };
 }
 
+// ==================================================
+// 당첨 문양 강조
+// ==================================================
+
 function clearWinningHighlights() {
-    slotCells.forEach(cell => cell.classList.remove("winning"));
+    slotCells.forEach(
+        cell => cell.classList.remove("winning")
+    );
 }
 
 function highlightWin(result, win) {
@@ -1127,7 +1557,10 @@ function highlightWin(result, win) {
     }
 }
 
-// Count and credit each payout separately.
+// ==================================================
+// 당첨금 순차 지급
+// ==================================================
+
 async function payWinsOneAtATime(
     wins,
     multiplier = 1,
@@ -1140,7 +1573,9 @@ async function payWinsOneAtATime(
             highlightWin(resultGrid, win);
         }
 
-        const amount = Math.floor(win.payout * multiplier);
+        const amount = Math.floor(
+            win.payout * multiplier
+        );
 
         if (amount <= 0) continue;
 
@@ -1148,16 +1583,20 @@ async function payWinsOneAtATime(
             payoutCounterValue + amount,
             Math.min(
                 1450,
-                Math.max(700, 650 + Math.log10(amount + 1) * 150)
+                Math.max(
+                    700,
+                    650 + Math.log10(amount + 1) * 150
+                )
             )
         );
 
         paidTotal += amount;
+
         playWinSound();
 
         showResult(
-            `${win.count} ${win.symbol.icon} ${win.symbol.label}`,
-            `${formatAmount(amount)} 칩 제출, (${win.symbol.multiplier}× 모양 가치 × ${getMatchTier(win.count).multiplier}× 개수 등급 × ${multiplier}× 보너스). Counter: ${formatAmount(payoutCounterValue)} 칩`,
+            `${win.count}개 ${win.symbol.icon} ${win.symbol.label} 당첨!`,
+            `${formatAmount(amount)}칩 획득! (${win.symbol.multiplier}배 문양 배율 × ${getMatchTier(win.count).multiplier}배 개수 배율 × ${multiplier}배 보너스) · 현재 획득 점수: ${formatAmount(payoutCounterValue)}칩`,
             "win"
         );
 
@@ -1168,10 +1607,15 @@ async function payWinsOneAtATime(
 }
 
 // ==================================================
-// TOP-TO-BOTTOM SLOT ANIMATION
+// 슬롯 회전 애니메이션
 // ==================================================
 
-function animateReel(column, finalSymbols, duration, pool) {
+function animateReel(
+    column,
+    finalSymbols,
+    duration,
+    pool
+) {
     const cells = cellsByColumn[column];
 
     return new Promise(resolve => {
@@ -1214,7 +1658,7 @@ function animateReel(column, finalSymbols, duration, pool) {
                     300
                 );
 
-                // Play the special sound as a special symbol lands.
+                // 특수 문양이 멈출 때 효과음 재생
                 if (symbol.type !== "normal") {
                     window.setTimeout(
                         () => playSpecialAppearanceSound(symbol.type),
@@ -1228,12 +1672,16 @@ function animateReel(column, finalSymbols, duration, pool) {
     });
 }
 
-async function animateGrid(result, pool = ALL_SYMBOLS) {
+async function animateGrid(
+    result,
+    pool = ALL_SYMBOLS
+) {
     await Promise.all(
         cellsByColumn.map((_, column) => {
-            const finalSymbols = result.map(row => row[column]);
+            const finalSymbols = result.map(
+                row => row[column]
+            );
 
-            // Each column stops after the previous one.
             return animateReel(
                 column,
                 finalSymbols,
@@ -1243,32 +1691,38 @@ async function animateGrid(result, pool = ALL_SYMBOLS) {
         })
     );
 
-    // Pause after the final reel stops before evaluating payouts or events.
     await sleep(AFTER_REELS_PAUSE);
 }
 
 // ==================================================
-// MINI MULTIPLIER REEL
+// 미니 배수 룰렛
 // ==================================================
 
-function animateMultiplierReel(finalMultiplier, duration = 3300) {
+function animateMultiplierReel(
+    finalMultiplier,
+    duration = 3300
+) {
     miniMultiplierReel.hidden = false;
+
     miniMultiplierReel.classList.remove("landed");
     miniMultiplierReel.classList.add("rolling");
 
     return new Promise(resolve => {
         const interval = window.setInterval(() => {
             const multiplier = MINI_MULTIPLIERS[
-                Math.floor(Math.random() * MINI_MULTIPLIERS.length)
+                Math.floor(
+                    Math.random() * MINI_MULTIPLIERS.length
+                )
             ];
 
-            miniMultiplierValue.textContent = `${multiplier}×`;
+            miniMultiplierValue.textContent = `${multiplier}배`;
         }, 75);
 
         window.setTimeout(() => {
             window.clearInterval(interval);
 
-            miniMultiplierValue.textContent = `${finalMultiplier}×`;
+            miniMultiplierValue.textContent =
+                `${finalMultiplier}배`;
 
             miniMultiplierReel.classList.remove("rolling");
             miniMultiplierReel.classList.add("landed");
@@ -1289,7 +1743,7 @@ function animateMultiplierReel(finalMultiplier, duration = 3300) {
 }
 
 // ==================================================
-// JACKPOT AND MULTIPLIER BONUS REROLLS
+// 잭팟 및 배수 보너스
 // ==================================================
 
 async function runBonusMode(mode, betAmount) {
@@ -1301,30 +1755,39 @@ async function runBonusMode(mode, betAmount) {
 
     const title = isJackpot
         ? "💰 잭팟 모드!"
-        : "✖️ 미니 잭팟 모드!";
+        : "✖️ 배수 보너스 모드!";
 
     const intro = isJackpot
-        ? "Jackpot activated! Only Seven, Diamond, and Crown can land, alongside a bonus multiplier reel."
-        : "Three Multiplier symbols unlocked a normal-symbol reroll and a bonus multiplier reel.";
+        ? "잭팟 발동! 세븐, 다이아몬드, 왕관 문양만 등장하는 보너스 게임입니다."
+        : "배수 문양 3개가 등장했습니다! 일반 문양으로 다시 회전하고 추가 배수를 획득합니다.";
 
-    showBonusPanel(mode, title, `${intro} 보너스 돌리는 중…`);
+    showBonusPanel(
+        mode,
+        title,
+        `${intro} 보너스 회전 중…`
+    );
+
     showResult(title, intro, "win");
 
     const bonusGrid = randomGrid(pool);
 
     const bonusMultiplier = MINI_MULTIPLIERS[
-        Math.floor(Math.random() * MINI_MULTIPLIERS.length)
+        Math.floor(
+            Math.random() * MINI_MULTIPLIERS.length
+        )
     ];
 
-    // The regular grid and multiplier reel roll together.
-    // animateGrid adds the pause after its final reel stops.
+    // 슬롯과 배수 룰렛을 동시에 실행
     await Promise.all([
         animateGrid(bonusGrid, pool),
         animateMultiplierReel(bonusMultiplier, 3300)
     ]);
 
-    // Only calculate and pay bonus wins once both reels have stopped.
-    const outcome = evaluateWins(bonusGrid, betAmount);
+    // 두 애니메이션 종료 후 당첨 계산
+    const outcome = evaluateWins(
+        bonusGrid,
+        betAmount
+    );
 
     const bonusPayout = await payWinsOneAtATime(
         outcome.wins,
@@ -1334,19 +1797,19 @@ async function runBonusMode(mode, betAmount) {
 
     const lines = outcome.wins.length
         ? outcome.wins.map(win =>
-            `${win.count} ${win.symbol.icon} ${win.symbol.label}`
+            `${win.count}개 ${win.symbol.icon} ${win.symbol.label}`
         ).join(" · ")
-        : "No qualifying match in the bonus grid.";
+        : "보너스 격자에서 당첨 조합이 나오지 않았습니다.";
 
     const details =
-        `${lines} Multiplier reel: ${bonusMultiplier}×. ` +
-        `Bonus payout: ${formatAmount(bonusPayout)} points.`;
+        `${lines} 추가 배율: ${bonusMultiplier}배. ` +
+        `보너스 획득 점수: ${formatAmount(bonusPayout)}칩.`;
 
     showBonusPanel(
         mode,
         isJackpot
-            ? "💰 JACKPOT ROUND COMPLETE"
-            : "✖️ MULTIPLIER BONUS COMPLETE",
+            ? "💰 잭팟 라운드 종료!"
+            : "✖️ 배수 보너스 종료!",
         details,
         bonusMultiplier
     );
@@ -1366,7 +1829,7 @@ async function runBonusMode(mode, betAmount) {
 }
 
 // ==================================================
-// MAIN SLOT MACHINE
+// 메인 슬롯 게임
 // ==================================================
 
 async function spinSlots() {
@@ -1383,34 +1846,36 @@ async function spinSlots() {
 
     if (betAmount === null) {
         showResult(
-            "Invalid bet",
-            `Enter a whole number of at least ${MIN_BET}.`,
+            "잘못된 입력",
+            `최소 ${MIN_BET} 이상의 정수를 입력하세요.`,
             "loss"
         );
+
         return;
     }
 
-    // Free spins are consumed normally; regular spins require no balance.
+    // 무료 스핀 사용
     if (isFreeSpin) {
         freeSpins--;
     }
 
     isSpinning = true;
+
     bonusPanel.hidden = true;
     miniMultiplierReel.hidden = true;
 
-    // Every spin starts with a clean counter.
+    // 매 회전마다 획득 점수 초기화
     payoutCounterValue = 0;
     renderPayoutCounter(0);
 
     spinButton.disabled = true;
-    spinButton.textContent = "SPINNING…";
+    spinButton.textContent = "회전 중…";
 
     showResult(
-        isFreeSpin ? "🎟️ FREE SPIN!" : "Good luck!",
+        isFreeSpin ? "🎟️ 무료 스핀!" : "행운을 빕니다!",
         isFreeSpin
-            ? `Free spin: payout uses the input amount ${formatAmount(betAmount)}.`
-            : `Input amount: ${formatAmount(betAmount)}. Match 5, 7, 10, or 13+ symbols, with Wilds substituting for regular symbols.`,
+            ? `무료 스핀입니다. 이번 회전의 당첨금은 ${formatAmount(betAmount)}칩을 기준으로 계산됩니다.`
+            : `입력 기준: ${formatAmount(betAmount)}칩. 일반 문양 5개 이상을 맞춰 보세요!`,
         ""
     );
 
@@ -1421,28 +1886,30 @@ async function spinSlots() {
 
         await animateGrid(result, ALL_SYMBOLS);
 
-        // Record special-symbol counts, but don't activate events yet.
+        // 특수 문양 개수 확인
         const freeSpinCount = countType(result, "freeSpin");
         const jackpotCount = countType(result, "jackpot");
         const multiplierCount = countType(result, "multiplier");
 
-        const baseOutcome = evaluateWins(result, betAmount);
+        const baseOutcome = evaluateWins(
+            result,
+            betAmount
+        );
 
-        // Finish every payout from this grid before triggering any features.
+        // 기본 당첨금 먼저 지급
         paidThisSpin += await payWinsOneAtATime(
             baseOutcome.wins,
             1,
             result
         );
 
-        // Additional pause before any special event begins.
         await sleep(500);
 
         const eventDetails = [];
 
-        // ----------------------------------------------
-        // FREE SPIN FEATURE: 3 OR MORE FREE SPIN SYMBOLS
-        // ----------------------------------------------
+        // ------------------------------------------
+        // 무료 스핀: 무료 스핀 문양 3개 이상
+        // ------------------------------------------
 
         if (freeSpinCount >= 3) {
             if (freeSpinBet === null) {
@@ -1452,12 +1919,12 @@ async function spinSlots() {
             freeSpins += 3;
 
             eventDetails.push(
-                `🎟️ ${freeSpinCount} Free Spin symbols: 3 free spins awarded (${freeSpins} queued).`
+                `🎟️ 무료 스핀 문양 ${freeSpinCount}개! 무료 스핀 3회 획득! (남은 횟수: ${freeSpins}회)`
             );
 
             showBonusPanel(
                 "free-spin",
-                "🎟️ FREE SPINS AWARDED!",
+                "🎟️ 무료 스핀 획득!",
                 eventDetails[eventDetails.length - 1]
             );
 
@@ -1469,13 +1936,13 @@ async function spinSlots() {
             await sleep(650);
         }
 
-        // ----------------------------------------------
-        // JACKPOT FEATURE: 3 OR MORE JACKPOT SYMBOLS
-        // ----------------------------------------------
+        // ------------------------------------------
+        // 잭팟: 잭팟 문양 3개 이상
+        // ------------------------------------------
 
         if (jackpotCount >= 3) {
             eventDetails.push(
-                `💰 ${jackpotCount} Jackpot symbols triggered Jackpot Mode.`
+                `💰 잭팟 문양 ${jackpotCount}개! 잭팟 모드가 발동되었습니다.`
             );
 
             playFeatureSound("jackpot");
@@ -1489,16 +1956,19 @@ async function spinSlots() {
             );
 
             paidThisSpin += jackpotOutcome.payout;
-            eventDetails.push(jackpotOutcome.details);
+
+            eventDetails.push(
+                jackpotOutcome.details
+            );
         }
 
-        // ----------------------------------------------
-        // MULTIPLIER FEATURE: 3 OR MORE MULTIPLIER SYMBOLS
-        // ----------------------------------------------
+        // ------------------------------------------
+        // 배수 보너스: 배수 문양 3개 이상
+        // ------------------------------------------
 
         if (multiplierCount >= 3) {
             eventDetails.push(
-                `✖️ ${multiplierCount} Multiplier symbols triggered the Multiplier Bonus.`
+                `✖️ 배수 문양 ${multiplierCount}개! 배수 보너스가 발동되었습니다.`
             );
 
             playFeatureSound("multiplier");
@@ -1511,35 +1981,42 @@ async function spinSlots() {
             );
 
             paidThisSpin += multiplierOutcome.payout;
-            eventDetails.push(multiplierOutcome.details);
+
+            eventDetails.push(
+                multiplierOutcome.details
+            );
         }
+
+        // ------------------------------------------
+        // 최종 결과 정리
+        // ------------------------------------------
 
         const summary = [
             isFreeSpin
-                ? "Free spin used; no wager was deducted."
-                : `Input amount: ${formatAmount(betAmount)}.`,
+                ? "무료 스핀 사용: 칩이 차감되지 않았습니다."
+                : `점수 계산 기준: ${formatAmount(betAmount)}칩.`,
 
             baseOutcome.wins.length
-                ? `Initial-grid wins: ${baseOutcome.wins.map(win =>
-                    `${win.count} ${win.symbol.icon} ${win.symbol.label}`
+                ? `기본 당첨: ${baseOutcome.wins.map(win =>
+                    `${win.count}개 ${win.symbol.icon} ${win.symbol.label}`
                 ).join(" · ")}.`
-                : "No qualifying matches on the initial grid.",
+                : "기본 슬롯에서 당첨 조합이 나오지 않았습니다.",
 
             ...eventDetails,
 
-            `Total payout this spin: ${formatAmount(paidThisSpin)} points.`,
+            `이번 회전의 총 획득 점수: ${formatAmount(paidThisSpin)}칩.`,
 
             freeSpins > 0
-                ? `${freeSpins} free spin${freeSpins === 1 ? "" : "s"} remaining.`
+                ? `남은 무료 스핀: ${freeSpins}회.`
                 : ""
         ].filter(Boolean).join(" ");
 
         showResult(
             paidThisSpin > 0
-                ? "🎉 SPIN COMPLETE!"
+                ? "🎉 회전 완료! 당첨!"
                 : freeSpins > 0
-                    ? "🎟️ FREE SPINS READY!"
-                    : "No win this time",
+                    ? "🎟️ 무료 스핀 준비 완료!"
+                    : "아쉽네요! 다음 기회에 도전하세요.",
 
             summary,
 
@@ -1551,15 +2028,15 @@ async function spinSlots() {
         );
 
     } catch (error) {
-        console.error("Slot machine error:", error);
+        console.error("슬롯 머신 오류:", error);
 
         if (isFreeSpin) {
             freeSpins++;
         }
 
         showResult(
-            "Something went wrong",
-            "The spin encountered an error. Please try again. Check the browser console.",
+            "오류가 발생했습니다.",
+            "게임 실행 중 문제가 발생했습니다. 다시 시도해 주세요. 브라우저 콘솔에서 오류를 확인할 수 있습니다.",
             "loss"
         );
 
@@ -1569,31 +2046,44 @@ async function spinSlots() {
         }
 
         isSpinning = false;
+
         syncGameControls();
     }
 }
 
 // ==================================================
-// INPUT EVENTS AND INITIALIZATION
+// 입력 이벤트 및 초기화
 // ==================================================
 
-betInput.addEventListener("input", updateWagerPreview);
+betInput.addEventListener(
+    "input",
+    updateWagerPreview
+);
 
 betInput.addEventListener("keydown", event => {
-    if (event.key === "Enter" && !spinButton.disabled) {
+    if (
+        event.key === "Enter" &&
+        !spinButton.disabled
+    ) {
         spinSlots();
     }
 });
 
 betInput.addEventListener("change", () => {
     const value = Number(betInput.value);
-    if (!Number.isFinite(value) || !Number.isInteger(value) || value < MIN_BET) {
+
+    if (
+        !Number.isFinite(value) ||
+        !Number.isInteger(value) ||
+        value < MIN_BET
+    ) {
         betInput.value = MIN_BET;
     }
+
     updateWagerPreview();
 });
 
-// Initial symbols.
+// 처음 표시할 문양 무작위 설정
 slotCells.forEach((cell, index) => {
     const row = Math.floor(index / COLUMNS);
     const column = index % COLUMNS;
@@ -1609,7 +2099,7 @@ slotCells.forEach((cell, index) => {
 
 updateWagerPreview();
 syncGameControls();
+
 </script>
 </body>
 </html>
- 
