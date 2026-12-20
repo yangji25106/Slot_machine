@@ -703,6 +703,69 @@ footer {
         animation: none;
     }
 }
+
+/* Desktop: game and reference table side by side. */
+.game-column { min-width: 0; }
+@media (min-width: 900px) {
+    body { padding: 8px 16px; min-height: 100dvh; }
+    .page-heading { margin: 0 0 8px; }
+    .page-heading h1 { font-size: clamp(1.35rem, 3.5vh, 2.2rem); }
+    .page-heading p { margin: 3px 0 0; font-size: .82rem; }
+    .close-button { top: 8px; left: 10px; width: 32px; height: 32px; }
+    .machine-card { width: min(1500px, 100%); padding: 12px; display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .game-column { display: grid; gap: 8px; }
+    .machine-rim { padding: 8px; }
+    .slot-grid { gap: 5px; padding: 6px; }
+    .slot-cell { aspect-ratio: auto; height: clamp(36px, 11vh, 105px); }
+    .slot-symbol { font-size: clamp(1.25rem, 6vh, 3.45rem); }
+    .payout-counter-wrap { margin: 0 0 6px; padding: 4px 8px; }
+    #payoutCounter { font-size: clamp(1.5rem, 4.5vh, 2.8rem); }
+    .payline-label { margin-top: 5px; font-size: .7rem; }
+    .controls { margin: 0; gap: 8px; }
+    .bet-label { margin-bottom: 3px; font-size: .8rem; }
+    input[type="number"] { padding: 7px 10px; }
+    .spin-button { min-width: 112px; padding: 9px 12px; }
+    .status-box { margin: 0; min-height: 44px; padding: 6px 8px; gap: 2px; }
+    #statusTitle { font-size: 1rem; }
+    #statusDetail { font-size: .8rem; line-height: 1.3; }
+    .bonus-panel { margin: 0; padding: 6px 8px; }
+    .bonus-title { font-size: .95rem; }
+    .bonus-detail { margin-top: 3px; font-size: .8rem; line-height: 1.3; }
+    .mini-multiplier-reel { min-height: 32px; margin-top: 4px; padding: 3px 10px; font-size: 1.1rem; }
+    .paytable { margin: 0; min-width: 0; }
+    .paytable h2 { margin: 0 0 5px; }
+    .paytable-table { border-spacing: 0 3px; font-size: .83rem; }
+    .paytable-table th { padding: 3px 2px; font-size: .75rem; }
+    .paytable-table td { padding: clamp(3px, .75vh, 8px) 4px; }
+    .rules { margin-top: 6px; font-size: .76rem; line-height: 1.35; }
+    footer { margin-top: 6px; font-size: .7rem; }
+}
+@media (min-width: 900px) and (max-height: 730px) {
+    .slot-cell { height: clamp(30px, 8.5vh, 70px); }
+    .game-column { gap: 5px; }
+    .machine-card { padding: 8px; }
+    .paytable-table { border-spacing: 0 2px; }
+    .paytable-table td { padding: 3px 4px; }
+}
+
+
+/* Celebration effects: overlay only, no layout changes. */
+.slot-grid { position: relative; }
+.slot-cell.winning .slot-symbol { animation: victoryPop .8s ease both; }
+.slot-cell.event-highlight { border-color: var(--event-color); box-shadow: 0 0 0 2px var(--event-color), 0 0 22px var(--event-color); z-index: 3; }
+.slot-cell.event-highlight .slot-symbol { animation: victoryPop .8s ease both; }
+.celebration-ring { position: absolute; inset: 0; border: 3px solid var(--event-color); border-radius: inherit; pointer-events: none; z-index: 5; animation: celebrationRing 1.3s ease-out both; }
+.celebration-toast { position: absolute; z-index: 6; left: 50%; top: 50%; width: max-content; max-width: 92%; box-sizing: border-box; transform: translate(-50%,-50%); padding: 12px 22px; border: 2px solid var(--event-color); border-radius: 14px; text-align: center; color: #fff; background: #101827f2; box-shadow: 0 0 24px var(--event-color); pointer-events: none; animation: celebrationToast 1.25s ease both; }
+.celebration-toast strong { display: block; color: var(--event-color); font-size: clamp(1.1rem, 2.5vw, 2rem); }
+.celebration-toast small { display: block; margin-top: 4px; font-size: .9rem; }
+.payout-counter-wrap.celebration-score { animation: scoreGlow 1s ease-out both; }
+@keyframes victoryPop { 0%,100% { transform: scale(1); } 35% { transform: scale(1.22) rotate(-5deg); } 65% { transform: scale(1.08) rotate(3deg); } }
+@keyframes celebrationRing { 0% { opacity: 1; box-shadow: inset 0 0 24px var(--event-color), 0 0 22px var(--event-color); } 100% { opacity: 0; box-shadow: inset 0 0 0 transparent, 0 0 0 transparent; } }
+@keyframes celebrationToast { 0% { opacity: 0; transform: translate(-50%,-40%) scale(.85); } 18%,75% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-62%) scale(.98); } }
+@keyframes scoreGlow { 0% { box-shadow: 0 0 24px #fbbf24; } 100% { box-shadow: 0 0 22px #f59e0b30; } }
+@media (prefers-reduced-motion: reduce) { .celebration-toast, .celebration-ring, .slot-cell.winning .slot-symbol, .slot-cell.event-highlight .slot-symbol, .payout-counter-wrap.celebration-score { animation: none !important; } .confetti-overlay { display: none; } }
+
 </style>
 </head>
 
@@ -716,6 +779,7 @@ footer {
 </header>
 
 <main class="machine-card">
+    <div class="game-column">
 
     <section class="machine-rim" aria-label="5열 3행 슬롯 머신">
         <div class="slot-grid" id="slotGrid" aria-label="5열 3행 슬롯 문양"></div>
@@ -748,6 +812,8 @@ footer {
     <div id="statusBox" class="status-box" role="status" aria-live="polite">
         <div id="statusTitle">돌릴 준비가 되셨나요?</div>
         <div id="statusDetail">점수 계산 기준을 입력하고 돌리기 버튼을 눌러 보세요.</div>
+    </div>
+
     </div>
 
     <section class="paytable">
@@ -785,7 +851,8 @@ footer {
 const ROWS = 3;
 const COLUMNS = 5;
 const MIN_BET = 1;
-const REEL_STOP_GAP = 550;
+const REEL_STOP_GAP = 3000;
+const AUTO_FREE_SPIN_DELAY = 1500;
 const AFTER_REELS_PAUSE = 700;
 
 // ==================================================
@@ -794,8 +861,8 @@ const AFTER_REELS_PAUSE = 700;
 
 // 일반 문양
 const NORMAL_SYMBOLS = [
-    { type: "normal", icon: "7️⃣", label: "세븐", multiplier: 7, weight: 1 },
-    { type: "normal", icon: "💎", label: "다이아몬드", multiplier: 3, weight: 2 },
+    { type: "normal", icon: "7️⃣", label: "세븐", multiplier: 4, weight: 1 },
+    { type: "normal", icon: "💎", label: "다이아몬드", multiplier: 2, weight: 2 },
     { type: "normal", icon: "👑", label: "왕관", multiplier: 1.5, weight: 2 },
     { type: "normal", icon: "🔔", label: "종", multiplier: 1.3, weight: 3 },
     { type: "normal", icon: "⭐", label: "별", multiplier: 1.2, weight: 4 },
@@ -867,6 +934,7 @@ let slotCells = [];
 let isSpinning = false;
 
 let freeSpins = 0;
+let autoFreeSpinTimer = null;
 let freeSpinBet = null;
 
 let audioContext = null;
@@ -1011,9 +1079,40 @@ function sleep(ms) {
 // 효과음
 // ==================================================
 
-function playSound(src) {
+const SOUND_FILES = {
+    lever: "lever.mp3.wav",
+    stop: "Stop.mp3.wav",
+    win: "Win.mp3.wav",
+    jackpot: "Jackpot 1.wav",
+    multiplier: "Bonus Symbol 1.wav",
+    freeSpin: "Credit Fit 1.wav",
+    bell: "Bell ring.wav"
+};
+const SOUND_VOLUME = { lever: 0.42, stop: 0.35, win: 0.65,
+    jackpot: 0.48, multiplier: 0.55, freeSpin: 0.48, bell: 0.55 };
+const SPECIAL_RATES = [1, 1.12246, 1.25992]; // +0, +2, +4 semitones
+let specialSoundCounts = {};
+const activeSounds = new Map();
+
+function playSound(key, rate = 1, maxMs = 0) {
+    const src = SOUND_FILES[key];
+    if (!src) return;
+    // 같은 종류의 효과음이 과도하게 겹치지 않도록 이전 재생 종료
+    const previous = activeSounds.get(key);
+    if (previous) previous.pause();
     const audio = new Audio(src);
-    audio.play().catch(() => {});
+    audio.volume = SOUND_VOLUME[key];
+    audio.preservesPitch = false;
+    audio.webkitPreservesPitch = false;
+    audio.mozPreservesPitch = false;
+    audio.playbackRate = rate;
+    activeSounds.set(key, audio);
+    const cleanup = () => {
+        if (activeSounds.get(key) === audio) activeSounds.delete(key);
+    };
+    audio.addEventListener("ended", cleanup, { once: true });
+    audio.play().catch(cleanup);
+    if (maxMs) window.setTimeout(() => { audio.pause(); cleanup(); }, maxMs);
 }
 
 function ensureAudio() {
@@ -1071,44 +1170,16 @@ function playNotes(notes, options = {}) {
 }
 
 function playSpecialAppearanceSound(type) {
-    const sounds = {
-        freeSpin: [784, 1046, 1318],
-        jackpot: [392, 523, 659, 988],
-        multiplier: [440, 660, 880],
-        wild: [587, 784]
-    };
-
-    // 잭팟과 배수는 별도의 효과음을 사용
-    if (type !== "jackpot" && type !== "multiplier") {
-        playNotes(sounds[type] || [440, 660], {
-            wave: "triangle",
-            volume: 0.055,
-            spacing: 0.055,
-            duration: 0.11
-        });
-    }
-
-    if (type === "jackpot") {
-        playSound("Jackpot 1.wav");
-    } else if (type === "multiplier") {
-        playSound("Credit Fit 1.wav");
-    }
-}
-
-function playFeatureSound(type) {
-    playSound("Bell ring.wav");
+    if (!["jackpot", "multiplier", "freeSpin"].includes(type)) return;
+    const count = specialSoundCounts[type] || 0;
+    specialSoundCounts[type] = count + 1;
+    if (count >= SPECIAL_RATES.length) return;
+    playSound(type, SPECIAL_RATES[count]);
 }
 
 function playWinSound() {
-    playNotes(
-        [523.25, 659.25, 783.99],
-        {
-            wave: "triangle",
-            volume: 0.07,
-            spacing: 0.09,
-            duration: 0.22
-        }
-    );
+    // 원본은 20초이므로 일반 당첨마다 짧게 재생
+    playSound("win", 1, 1800);
 }
 
 // ==================================================
@@ -1151,7 +1222,7 @@ function setCellSymbol(
     row = 0,
     column = 0
 ) {
-    cell.classList.remove(...SPECIAL_CLASSES, "winning");
+    cell.classList.remove(...SPECIAL_CLASSES, "winning", "event-highlight");
 
     cell.querySelector(".slot-symbol").textContent = symbol.icon;
 
@@ -1213,7 +1284,9 @@ function getBetAmount() {
 }
 
 function updateWagerPreview() {
-    const bet = getBetAmount();
+    const bet = freeSpins > 0 && freeSpinBet !== null
+        ? freeSpinBet
+        : getBetAmount();
 
     wagerPreview.textContent = bet === null
         ? `최소 ${MIN_BET}칩 이상의 정수를 입력하세요.`
@@ -1221,12 +1294,14 @@ function updateWagerPreview() {
 }
 
 function syncGameControls() {
-    spinButton.disabled = isSpinning;
-    betInput.disabled = isSpinning;
+    spinButton.disabled = isSpinning || autoFreeSpinTimer !== null;
+    betInput.disabled = isSpinning || freeSpins > 0;
 
     spinButton.textContent = isSpinning
         ? "회전 중…"
-        : "돌리기 🎰";
+        : autoFreeSpinTimer !== null
+            ? `무료 스핀 자동 진행 (${freeSpins}회)`
+            : "돌리기 🎰";
 
     updateWagerPreview();
 }
@@ -1288,8 +1363,45 @@ function animatePayoutCounter(target, duration = 850) {
 // 폭죽 효과
 // ==================================================
 
+
+const CELEBRATION_COLORS = { win: '#fbbf24', freeSpin: '#67e8f9', jackpot: '#fbbf24', multiplier: '#c4b5fd' };
+let celebrationTimer = null;
+function celebrate(kind, title, detail = '', types = []) {
+    const color = CELEBRATION_COLORS[kind] || CELEBRATION_COLORS.win;
+    if (celebrationTimer !== null) window.clearTimeout(celebrationTimer);
+    slotGrid.querySelectorAll('.celebration-toast, .celebration-ring').forEach(el => el.remove());
+    slotCells.forEach(cell => {
+        cell.classList.remove('event-highlight');
+        if (types.includes(cell.dataset.symbolType)) {
+            cell.style.setProperty('--event-color', CELEBRATION_COLORS[cell.dataset.symbolType] || color);
+            cell.classList.add('event-highlight');
+        }
+    });
+    const ring = document.createElement('div');
+    ring.className = 'celebration-ring';
+    ring.style.setProperty('--event-color', color);
+    ring.setAttribute('aria-hidden', 'true');
+    const toast = document.createElement('div');
+    toast.className = 'celebration-toast';
+    toast.style.setProperty('--event-color', color);
+    toast.setAttribute('aria-hidden', 'true');
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    const sub = document.createElement('small');
+    sub.textContent = detail;
+    toast.append(heading, sub);
+    slotGrid.append(ring, toast);
+    celebrationTimer = window.setTimeout(() => {
+        ring.remove(); toast.remove();
+        slotCells.forEach(cell => cell.classList.remove('event-highlight'));
+        celebrationTimer = null;
+    }, 1250);
+}
+
 function launchConfetti(kind) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const palettes = {
+        multiplier: ["#c4b5fd", "#a78bfa", "#818cf8", "#ffffff"],
         jackpot: [
             "#fbbf24", "#f97316", "#ef4444",
             "#fff7ad", "#ffffff"
@@ -1406,7 +1518,7 @@ function symbolPayout(symbol, count, betAmount) {
     const tier = getMatchTier(count);
 
     return tier
-        ? Math.floor(
+        ? Math.round(
             betAmount *
             symbol.multiplier *
             tier.multiplier
@@ -1573,11 +1685,17 @@ async function payWinsOneAtATime(
             highlightWin(resultGrid, win);
         }
 
-        const amount = Math.floor(
+        const amount = Math.round(
             win.payout * multiplier
         );
 
         if (amount <= 0) continue;
+
+        playWinSound();
+        celebrate("win", `${win.symbol.icon} 당첨!`, `+${formatAmount(amount)} 칩`);
+        payoutCounterWrap.classList.remove("celebration-score");
+        void payoutCounterWrap.offsetWidth;
+        payoutCounterWrap.classList.add("celebration-score");
 
         await animatePayoutCounter(
             payoutCounterValue + amount,
@@ -1591,8 +1709,6 @@ async function payWinsOneAtATime(
         );
 
         paidTotal += amount;
-
-        playWinSound();
 
         showResult(
             `${win.count}개 ${win.symbol.icon} ${win.symbol.label} 당첨!`,
@@ -1638,6 +1754,7 @@ function animateReel(
 
         window.setTimeout(() => {
             window.clearInterval(interval);
+            playSound("stop");
 
             cells.forEach((cell, row) => {
                 const symbol = finalSymbols[row];
@@ -1676,6 +1793,8 @@ async function animateGrid(
     result,
     pool = ALL_SYMBOLS
 ) {
+    specialSoundCounts = {};
+    playSound("lever");
     await Promise.all(
         cellsByColumn.map((_, column) => {
             const finalSymbols = result.map(
@@ -1690,6 +1809,14 @@ async function animateGrid(
             );
         })
     );
+
+    // 모든 릴이 정지한 뒤 특수 보너스 문양 3개 이상이면 벨 재생
+    if (["freeSpin", "jackpot", "multiplier"].some(type => countType(result, type) >= 3)) {
+        playSound("bell");
+        const triggered = ["freeSpin", "jackpot", "multiplier"].filter(type => countType(result, type) >= 3);
+        const labels = { freeSpin: "무료 스핀", jackpot: "잭팟", multiplier: "배수 보너스" };
+        celebrate(triggered.includes("jackpot") ? "jackpot" : triggered[0], triggered.map(type => labels[type]).join(" · "), "특수 문양 3개 이상!", triggered);
+    }
 
     await sleep(AFTER_REELS_PAUSE);
 }
@@ -1768,6 +1895,8 @@ async function runBonusMode(mode, betAmount) {
     );
 
     showResult(title, intro, "win");
+    celebrate(mode, title, "보너스 라운드");
+    if (!isJackpot) launchConfetti("multiplier");
 
     const bonusGrid = randomGrid(pool);
 
@@ -1815,9 +1944,9 @@ async function runBonusMode(mode, betAmount) {
     );
 
     if (isJackpot) {
-        playFeatureSound("jackpot");
         launchConfetti("jackpot");
     }
+    celebrate(mode, `${bonusMultiplier}배 보너스 종료`, `+${formatAmount(bonusPayout)} 칩`);
 
     return {
         mode,
@@ -1833,7 +1962,7 @@ async function runBonusMode(mode, betAmount) {
 // ==================================================
 
 async function spinSlots() {
-    if (isSpinning) return;
+    if (isSpinning || autoFreeSpinTimer !== null) return;
 
     ensureAudio();
 
@@ -1864,11 +1993,14 @@ async function spinSlots() {
     bonusPanel.hidden = true;
     miniMultiplierReel.hidden = true;
 
-    // 매 회전마다 획득 점수 초기화
-    payoutCounterValue = 0;
-    renderPayoutCounter(0);
+    // 일반 스핀에서만 초기화하고, 무료 스핀은 기존 획득 칩을 누적 유지
+    if (!isFreeSpin) {
+        payoutCounterValue = 0;
+        renderPayoutCounter(0);
+    }
 
     spinButton.disabled = true;
+    betInput.disabled = true;
     spinButton.textContent = "회전 중…";
 
     showResult(
@@ -1880,6 +2012,7 @@ async function spinSlots() {
     );
 
     let paidThisSpin = 0;
+    let spinCompleted = false;
 
     try {
         const result = randomGrid(ALL_SYMBOLS);
@@ -1930,8 +2063,8 @@ async function spinSlots() {
 
             miniMultiplierReel.hidden = true;
 
-            playFeatureSound("freeSpin");
             launchConfetti("freeSpin");
+            celebrate("freeSpin", "무료 스핀 +3회", `남은 횟수: ${freeSpins}회`);
 
             await sleep(650);
         }
@@ -1945,7 +2078,6 @@ async function spinSlots() {
                 `💰 잭팟 문양 ${jackpotCount}개! 잭팟 모드가 발동되었습니다.`
             );
 
-            playFeatureSound("jackpot");
             launchConfetti("jackpot");
 
             await sleep(450);
@@ -1971,7 +2103,6 @@ async function spinSlots() {
                 `✖️ 배수 문양 ${multiplierCount}개! 배수 보너스가 발동되었습니다.`
             );
 
-            playFeatureSound("multiplier");
 
             await sleep(450);
 
@@ -2006,6 +2137,10 @@ async function spinSlots() {
 
             `이번 회전의 총 획득 점수: ${formatAmount(paidThisSpin)}칩.`,
 
+            isFreeSpin
+                ? `무료 스핀 포함 누적 획득 점수: ${formatAmount(payoutCounterValue)}칩.`
+                : "",
+
             freeSpins > 0
                 ? `남은 무료 스핀: ${freeSpins}회.`
                 : ""
@@ -2027,6 +2162,7 @@ async function spinSlots() {
                     : "loss"
         );
 
+        spinCompleted = true;
     } catch (error) {
         console.error("슬롯 머신 오류:", error);
 
@@ -2046,6 +2182,13 @@ async function spinSlots() {
         }
 
         isSpinning = false;
+
+        if (spinCompleted && freeSpins > 0) {
+            autoFreeSpinTimer = window.setTimeout(() => {
+                autoFreeSpinTimer = null;
+                spinSlots();
+            }, AUTO_FREE_SPIN_DELAY);
+        }
 
         syncGameControls();
     }
