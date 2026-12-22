@@ -898,8 +898,8 @@ const JACKPOT_SYMBOLS = NORMAL_SYMBOLS.filter(
 const MATCH_TIERS = [
     { min: 5, multiplier: 1 },
     { min: 7, multiplier: 1.2 },
-    { min: 10, multiplier: 3 },
-    { min: 13, multiplier: 7 }
+    { min: 10, multiplier: 2 },
+    { min: 13, multiplier: 3 }
 ];
 
 // 미니 배수 룰렛에 등장하는 배율
@@ -995,8 +995,8 @@ document.querySelector(".paytable-table tbody").innerHTML =
             <td>${symbol.icon} ${symbol.label}</td>
             <td><strong>${roundUp1(symbol.multiplier * 1)}배</strong></td>
             <td><strong>${roundUp1(symbol.multiplier * 1.2)}배</strong></td>
+            <td><strong>${roundUp1(symbol.multiplier * 2)}배</strong></td>
             <td><strong>${roundUp1(symbol.multiplier * 3)}배</strong></td>
-            <td><strong>${roundUp1(symbol.multiplier * 7)}배</strong></td>
         </tr>
     `).join("");
 
